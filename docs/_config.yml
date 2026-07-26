@@ -1,6 +1,11 @@
 title: Kai Gu
 description: Research, teaching, and agent skills by Kai Gu.
 
+exclude:
+  - skills/agent-configuration/references
+  - skills/slide/references
+  - skills/visualization/references
+
 defaults:
   - scope:
       path: "skills"
