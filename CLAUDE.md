@@ -98,6 +98,10 @@ The skill files in `docs/skills/` are simultaneously (a) documentation rendered 
 # Single-file skill
 cp docs/skills/<name>.md ~/.claude/skills/<name>/SKILL.md
 
+# Single-file report skill with optional references
+cp docs/skills/report.md ~/.claude/skills/report/SKILL.md
+cp docs/skills/report/references/*.md ~/.claude/skills/report/references/
+
 # Folder-skill (with references/)
 cp docs/skills/<name>/SKILL.md ~/.claude/skills/<name>/SKILL.md
 cp docs/skills/<name>/references/*.md ~/.claude/skills/<name>/references/
