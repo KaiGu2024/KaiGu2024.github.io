@@ -109,6 +109,8 @@ cp docs/skills/<name>/references/*.md ~/.claude/skills/<name>/references/
 
 The same layout applies under `~/.codex/skills/`. Copy explicit files without deleting destination directories or unrelated resources. When the user requests sync, perform it and verify the copies; otherwise offer the copy commands at end-of-edit. Never assume the user has Jekyll preview running; they read changes on the actual site after push.
 
+**Project guidance upkeep.** When completed work establishes a durable decision or principle, update the relevant guidance here or in its linked documentation. Replace superseded instructions and consolidate overlapping rules; keep exploratory ideas in `notes/` until established. Keep this file concise and current, with detailed rationale in the relevant project notes.
+
 ---
 
 ## Reading-group decks — `docs/reading_group/`
