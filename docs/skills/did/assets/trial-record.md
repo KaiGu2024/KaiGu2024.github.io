@@ -21,7 +21,7 @@ Keep one CSV/JSON row per specification, linked to a readable batch note. Use fi
 | Efficiency (if applicable) | Source of wide CI; same-target versus changed-target comparison; added assumptions/information; preperiod/comparison moments; covariance conditioning/regularization; nuisance folds/tuning; benchmark and candidate SE/CI with interval type; clusters/ESS; bias/coverage evidence and selection history |
 | Heterogeneity (if applicable) | Modifier and baseline definition, hypothesis/cutoff timing, subgroup targets/support/shares, estimates and direct contrasts with joint covariance, aggregation reconciliation, subgroup/contrast trend evidence, sensitivity and search family |
 | IV result (only if applicable) | Instruments, first stage, reduced form, matched contrast, strength, ratio, confidence-set type/bounds |
-| Inference | Assignment/dependence, clustering/resampling, survey design if applicable, few-cluster limits, nuisance/tuning uncertainty, multiplicity |
+| Inference | Procedure and target, pointwise or simultaneous coverage and family, source of reference variation, serial and cross-unit dependence, treated/control cluster counts and usable periods. Record applicable settings (degrees of freedom, block length, resamples, donor count and attainable coverage), survey design, nuisance tuning, and multiplicity. |
 | Validation | Convergence/tolerance, independent checks, unsupported points and failures |
 | Presentation | Main/supporting reason, full/display paths, outcome-informed selection/cropping |
 | Conclusion | What changed, remaining threat, evidence needed next |

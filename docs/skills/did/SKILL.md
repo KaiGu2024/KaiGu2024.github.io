@@ -1,6 +1,6 @@
 ---
 name: did
-description: Design, diagnose, and improve difference-in-differences and event-study analyses. Use for wide confidence intervals, estimation efficiency, differing pretrends, unstable estimates, questionable comparisons, null averages, subgroup effects, and continuous moderators (effect curves, interflex, and Johnson–Neyman regions). Specify the estimand and assess measurement, selection, weighting, outcome scale, identification, and inference. Covers panels, repeated cross-sections, and optional IV-DiD.
+description: Design, diagnose, and improve difference-in-differences and event-study analyses. Use for interval selection with few treated units or clusters, wide confidence intervals, estimation efficiency, differing pretrends, unstable estimates, questionable comparisons, null averages, subgroup effects, and continuous moderators (effect curves, interflex, and Johnson–Neyman regions). Specify the estimand and assess measurement, selection, weighting, outcome scale, identification, and inference. Covers panels, repeated cross-sections, and optional IV-DiD.
 ---
 
 # DiD: design, diagnosis, and heterogeneous effects
@@ -14,6 +14,7 @@ Read supporting material only as needed:
 - [Literature guide](references/literature.md) covers methodological choices and limits.
 - [Null averages and subgroup effects](guidance/null-and-heterogeneous-effects.md) covers subgroup identification, direct contrasts, and aggregation.
 - [Continuous moderators](guidance/continuous-moderators.md) covers conditional DiD effect curves, `interflex`, GAM Johnson–Neyman (JN2), and inference over supported moderator ranges.
+- [Panel inference](guidance/panel-inference.md) matches intervals to the number of units, periods and treated assignments, the dependence structure, and the effect being reported. Includes R implementations and table notes.
 - [Wide confidence intervals and estimation efficiency](guidance/estimation-efficiency.md): diagnose limited precision, compare methods for the same target, and assess recent efficiency results and their assumptions.
 - [R packages and estimation observations](guidance/r-packages-and-sample-counts.md): package routes and retained-sample counts for `did`, `fect`, and the limited third-party `edid` implementation of Chen–Sant'Anna–Xie; read before implementing or exporting results.
 - [IV-DiD module](references/iv-did.md): only when a distinct encouragement or eligibility instrument is proposed.
@@ -122,7 +123,9 @@ For material trend discrepancies, assess a defensible comparison or conditional-
 
 Distinguish a near-zero estimate with a narrow interval from an imprecise result that permits large effects. Claim negligible effects relative to a justified substantive equivalence range. Assess sign, precision, and causal interpretation separately.
 
-Preserve serial dependence and reflect assignment, common shocks, and survey sampling in inference. Base precision on independent assignments; choose a procedure that accommodates the available clusters or treated units, including few-cluster settings. [L15] Define the tested family across explored outcomes and specifications; use suitable multiplicity adjustment or independent confirmation for confirmatory claims after a broad search.
+Choose inference for the reported effect. Count treated and comparison assignment units and usable periods, then identify which observations share shocks. Use the [panel inference guide](guidance/panel-inference.md) to choose among clustering, inference across dates, inference across comparable units, and inference from the assignment design. Account for survey sampling where applicable. Name the procedure, its clustering or calibration unit, the confidence level, and the horizons covered in the table or figure note. [L15]
+
+Define the tested family across explored outcomes and specifications. Use suitable multiplicity adjustment or independent confirmation for confirmatory claims after a broad search.
 
 ### 5.1. Improve estimation efficiency when confidence intervals are too wide
 
