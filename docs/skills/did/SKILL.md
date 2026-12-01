@@ -123,7 +123,7 @@ For material trend discrepancies, assess a defensible comparison or conditional-
 
 Distinguish a near-zero estimate with a narrow interval from an imprecise result that permits large effects. Claim negligible effects relative to a justified substantive equivalence range. Assess sign, precision, and causal interpretation separately.
 
-Choose inference for the reported effect. Count treated and comparison assignment units and usable periods, then identify which observations share shocks. Use the [panel inference guide](guidance/panel-inference.md) to choose among clustering, inference across dates, inference across comparable units, and inference from the assignment design. Account for survey sampling where applicable. Name the procedure, its clustering or calibration unit, the confidence level, and the horizons covered in the table or figure note. [L15]
+Match inference to the effect, the numbers of treated and comparison assignment units, the usable periods, and the pattern of serial and cross-unit dependence. Account for the survey design where applicable. In the table or figure note, name the method, the clustering or calibration unit, the confidence level, and whether coverage is pointwise or simultaneous. See the [panel inference guide](guidance/panel-inference.md). [L15]
 
 Define the tested family across explored outcomes and specifications. Use suitable multiplicity adjustment or independent confirmation for confirmatory claims after a broad search.
 
