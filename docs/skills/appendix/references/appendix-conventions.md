@@ -8,11 +8,10 @@ there — a missing expected section is itself a finding.
 ## The division-of-labor rule
 
 Main text carries the argument and the headline results a reader needs to follow it.
-The appendix carries **everything a skeptic would demand before believing the main
-text**: full definitions, construction details, every robustness check, secondary
-specifications, and the machinery of reproducibility. A good test for "appendix vs.
-main": *if removing it would not change a reader's understanding of the contribution but
-would change a referee's confidence in it, it belongs in the appendix.*
+The appendix gives readers the evidence they need to verify those claims. Include the
+definitions, construction details, robustness results, and reproducibility information
+the manuscript relies on. When several claims depend on the same procedure or exhibit,
+describe it once and point each claim to the relevant passage, row, or panel.
 
 ## Sections reviewers expect, by layer
 

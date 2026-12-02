@@ -308,9 +308,11 @@ gaps, internal conflicts, mismatches, and grounding gaps.
 Authoring is the audit run forward: **derive the appendix from the main text**, then write
 each statement already knowing its evidence anchor, so the audit passes by construction.
 
-1. **Derive the required-support set from the main text (Step 1 above).** This *is* the
-   appendix outline — one appendix item per main-text claim that needs deferred support.
-   Don't start from a blank template; start from what the article actually demands.
+1. **Plan one consolidated appendix from the required-support set (Step 1 above).**
+   Aim for about **15 pages**, with a **20-page maximum** for the complete rendered appendix.
+   Group claims that need the same evidence. For example, a single sample-construction
+   table can document each exclusion and the final sample size. Map each manuscript claim
+   to the section, table row, or figure panel that supports it.
 2. **Map onto a venue skeleton** — slot the required-support items into the sections econ /
    marketing-IS / CS / general-interest reviewers expect (`references/appendix-conventions.md`,
    default Data → Methods → Robustness → Reproducibility). If an expected section has no
@@ -328,12 +330,21 @@ each statement already knowing its evidence anchor, so the audit passes by const
    of by luck.
 6. **Cite methods to current standards** from `references/methodology-standards.md`; run
    any new citation through `verify-citations` before it lands.
-7. **Format** — tables for definitions/parameters/sample-waterfalls (`tables` skill),
-   self-contained captions, explicit cross-refs to the main-text equation/table each
-   section supports. Prose register follows the `paper-writing` skill. Write it as
-   publishable, reader-facing material — strip internal-report artifacts (edit logs,
-   process narration, redundancy), keep it brief, one paragraph per topic; see
-   `references/appendix-conventions.md` § Register.
+7. **Write directly.** State what the measure records, which specification was estimated,
+   or what the check found. Cut stacked hedges and defenses against imagined objections.
+   State a qualification where it changes the reader’s interpretation and repeat it only
+   where needed, including in a table caption that must stand alone. Follow the
+   [paper-writing guidance on scope](../paper-writing/references/main-text.md#state-the-answer-directly)
+   and its [worked prose examples](../paper-writing/guidance/prose-revision-examples.md).
+8. **Consolidate and verify.** Give shared definitions and procedures one home. Use the
+   `tables` skill for definition, parameter, and sample-construction tables. Combine
+   comparable robustness specifications in a table with clear column labels, and use the
+   prose to explain what changes across them. Render in the manuscript’s intended format
+   and check the appendix page count, including tables and figures. If it exceeds 20 pages,
+   cut duplication and merge related exhibits, then render again. Recheck every manuscript
+   pointer and required-support item against the final labels. If pagination is unavailable,
+   report the count as unverified. If required evidence still exceeds the limit, identify
+   the specific conflict for the author.
 
 ## Composition with sibling skills
 
