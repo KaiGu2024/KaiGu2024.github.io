@@ -37,15 +37,16 @@ Do **not** use this when the underlying numbers are still moving — format last
 A table is read, not glanced at: it exists to let the reader find an exact number and compare it to its neighbor. Every rule below serves one of those two jobs. Full rationale and sources in [references/design-principles.md](references/design-principles.md).
 
 - **Label, don't symbolize.** Self-explanatory word labels (`Ad spending`, not `ADSPND` or `β₁`); put the model symbol in parentheses *below* the label when notation must be preserved.
-- **Name the substantive outcome in the header.** Use headings that identify what is measured, including the platform or object when needed: `ChatGPT sessions` rather than `Recorded sessions`. Put measurement qualifications, such as `recorded ChatGPT conversation sessions`, in the notes when supported by the source. Retain units and distinctions needed to interpret the values in the header.
-- **Choose orientation around the intended comparison.** Comparing down aligned columns is a preference, not a rigid rule. When groups share outcomes and statistics, grouped columns can put groups side by side and eliminate repeated rows. Use stacked panels when width would compromise readability. Alternative specifications or time periods can run across columns; preserve meaningful sequences (looser→stricter sample, short→long horizon).
+- **Put outcomes above regression columns.** Give each model or outcome–specification pair its own column by default. Name the dependent variable in the header, using a shared heading when several columns use the same outcome. Use the leftmost column for regressors, contrasts, and summary labels. Name each outcome in its panel heading when stacking panels.
+- **Name the outcome clearly.** Use a heading that identifies what is measured, such as `ChatGPT sessions`. Retain units and distinctions needed to interpret the values. Put fuller measurement definitions in the notes when supported by the source.
+- **Choose orientation by comparison.** Outcome rows can suit descriptive tables and summaries that report the same statistics or treatment contrast for each outcome. Group columns by subgroup when each group reports the same statistics. Use stacked panels when columns would become too narrow. Preserve meaningful sequences across specifications or time periods.
 - **Allocate width before wrapping numbers or shrinking type.** Reserve enough room for complete estimates and intervals. First shorten or wrap row labels and headers without losing meaning, then adjust padding. If the table still does not fit, reconsider orientation or use stacked panels; preserve readable font sizes.
 - **Give the reader a denominator.** Report a baseline — mean of the DV (overall or by group), or the control-group level — usually as a foot block, so a coefficient can be *sized*, not just signed: `0.056` against a `0.077` mean is a ~70% shift.
 - **Two effective digits.** Choose units so coefficients carry 2–3 meaningful digits (avoid `0.000032` and `75432.8`); keep the decimal count *constant within a column*.
 - **Align for scanning.** Right-align (or decimal-align) numbers, left-align text, header alignment matches its column. Sentence case — never Title Case or ALL CAPS.
 - **Vertically center peer column headings.** When single-line and multiline headings share a header row, center them vertically within that row while preserving their horizontal alignment. Keep higher-level group headings in a separate row.
 - **Declutter.** booktabs rules only (`\toprule` / `\midrule` / `\bottomrule`), thin and light; **no vertical rules, ever**; group rows with indented stubs and trimmed `\cmidrule(lr)`, not lines; white space over shading.
-- **One job per row block.** SEs in parentheses directly under their coefficient; demote controls to a labeled panel or an auxiliary table rather than burying the headline rows.
+- **Keep uncertainty with its estimate.** In model columns, place parenthesized SEs directly below their coefficients by default. Keep any reported CI adjacent to its estimate and follow the journal's layout when specified. Put observation counts, specification indicators, and fit statistics in labeled rows below the estimates.
 - **Title above; notes form one paragraph.** Caption above the table, neutral. Order the notes by type within a single continuous paragraph, ending with the SE/clustering ("…in parentheses") key followed by the significance legend, when applicable. Additions slot in by type before that ending. See [The Notes block](#the-notes-block) below.
 
 ---
@@ -144,7 +145,7 @@ Two layers, in order:
 
 **Journal rules (mechanical):** header rows (`\toprule`, column titles, `\midrule`); coefficient rows with SE in parentheses (or below, per journal); significance stars per the journal's convention; summary rows (`\midrule`, then `Observations`, or `Units` for standalone GMM, R² when applicable); `\bottomrule`; notes line (`\multicolumn{...}{l}{\textit{Notes:} ...}`).
 
-**Design pass (presentation):** identify the comparison readers need to make, then choose row/column orientation or stacked panels to support it. Relabel cryptic variable names (ask the user when a name is ambiguous — never guess what an abbreviation means); name the substantive outcome in the header and move measurement qualifications into the notes. Set a consistent decimal count per column; allocate width for complete estimates and intervals, wrapping labels and headers before adjusting padding; demote controls to a panel if the headline rows are crowded. The design pass changes labels, layout, and decimal display — never the underlying values (see Non-negotiable rule 1).
+**Design pass (presentation):** use model columns for standard regression tables and identify the dependent variables in the headers. Use outcome rows for a summary of comparable statistics, or stack panels to fit the page. Relabel cryptic variable names and ask when a name is ambiguous. Put fuller measurement definitions in the notes. Set a consistent decimal count per column, allocate width for complete estimates and intervals, and place controls in a separate panel when they crowd the headline rows. Preserve the underlying values (see Non-negotiable rule 1).
 
 ### Step 4 — Validate
 
@@ -154,7 +155,7 @@ Two layers, in order:
 - Column count is consistent across all rows (no `&` mismatches)
 - Sample counts preserved exactly, with `Observations` verified to mean estimation observations, or `Units` verified to count retained units for standalone GMM; necessary sample definitions and applicable clustering appear in notes, and FE rows describe the actual specification
 - Decimal count consistent within each column; no value silently re-rounded beyond the requested display precision
-- Headers identify the substantive outcomes and necessary units; measurement qualifications in notes remain grounded in the source
+- Regression column or panel headers identify the substantive outcomes and necessary units. If outcomes occupy the leftmost column, verify that each row summarizes a comparable set of results by outcome. Keep measurement qualifications grounded in the source.
 - In the rendered table, peer column headings with different line counts are vertically centered within their shared row, preserve their horizontal alignment, and sit below any separate higher-level group-heading row
 - At the intended display size, the chosen orientation supports the main comparison, estimates and intervals fit intact, and type remains readable
 - Inference notes match the source method and clustering dimensions; observation units and influence-score mechanics do not substitute for an explicit clustering statement
@@ -172,11 +173,13 @@ If a check fails, repair the formatting from the source and repeat the affected 
 \begin{threeparttable}
 \caption{<from user>}
 \label{tab:<from user>}
-\begin{tabular}{lcc}
+\begin{tabular}{lrr}
 \toprule
+Dependent variable & <Outcome 1> & <Outcome 2> \\
  & (1) & (2) \\
 \midrule
-... & ... & ... \\
+<Regressor or contrast> & <estimate> & <estimate> \\
+ & (<SE>) & (<SE>) \\
 \midrule
 Observations & ... & ... \\
 $R^2$    & ... & ... \\
