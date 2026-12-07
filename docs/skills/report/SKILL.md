@@ -21,7 +21,9 @@ Keep the core pipeline applicable across report types. Load specialized checks o
 
 ## Writing Style
 
-Give each sentence one main message and each paragraph one governing point. Use transitions to show how the next analysis advances the report's question. Keep qualifications that affect what the evidence means. See the [academic voice guide](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/academic-voice.md) for prose revision.
+Give each sentence one main message and each paragraph one governing point. Use transitions to show how the next analysis advances the report's question. See the [academic voice guide](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/academic-voice.md) for prose revision.
+
+State what the analysis establishes in direct, affirmative language. Develop each finding in one place with its evidence and interpretation. Explain scope, assumptions, and uncertainty where they first affect the finding's meaning, credibility, or use. Repeat a qualification only when readers need it to interpret a later claim. See [State the answer directly](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/main-text.md#state-the-answer-directly).
 
 Open each substantive section and subsection with its purpose and why it matters to the report's question or decision. A short purpose clause or the preceding transition can do this work. See the [section-opening guidance](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/main-text.md#motivate-section-and-subsection-openings).
 
@@ -35,7 +37,7 @@ Aim for section and subsection titles under five words. Use familiar labels for 
 
 `Report — {Name}`
 
-Start the report body directly after the title. Give the purpose in a sentence when readers need orientation, then use the sections below as needed. Keep related evidence, interpretation, and qualifications together.
+Start the report body directly after the title. Give the purpose in a sentence when readers need orientation, then use the sections below as needed.
 
 ### §1 Data & Sample
 
