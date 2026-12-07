@@ -33,7 +33,7 @@ During revision, read each opening with its preceding transition: can a reader i
 
 ## Section and subsection titles
 
-Organize sections and subsections around the substantive questions they address. Use simple, informative titles that identify the subject of inquiry, letting the prose establish the findings, interpretation, and limits. Short descriptive phrases are a useful default; a question can guide the organization without appearing as a literal question in the heading. In Results, an outcome, group, relationship, or process can name the inquiry when it fits. One question may connect several outcomes.
+Organize sections and subsections around the substantive questions they address. Aim for titles under five words and use more when precision requires it. Use simple, descriptive phrases that identify the subject and let the prose establish the findings, interpretation, and limits. In Results, an outcome, group, relationship, or process can name the inquiry, as in *Worker Retention* or *Effects by Age*. One question may connect several outcomes.
 
 Use technique names in Methods or when an unusual or distinctive method is itself the subject of the section. Familiar major-section labels can provide clear navigation, with more specific titles beneath them. Keep sibling headings reasonably parallel in grammar and level of detail, and add subsections only when they mark distinct questions. Follow the manuscript's established formatting and the target venue's requirements for capitalization, numbering, and heading levels.
 

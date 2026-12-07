@@ -19,6 +19,14 @@ Keep the core pipeline applicable across report types. Load specialized checks o
 - For an empirical report backed by analysis code, use the optional [empirical validity audit](references/empirical-validity.md) before drafting §3 Findings.
 - For an industry benchmark, consult the optional [benchmark sources](references/benchmark-sources.md).
 
+## Writing Style
+
+Give each sentence one main message and each paragraph one governing point. Use transitions to show how the next analysis advances the report's question. Keep qualifications that affect what the evidence means. See the [academic voice guide](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/academic-voice.md) for prose revision.
+
+Open each substantive section and subsection with its purpose and why it matters to the report's question or decision. A short purpose clause or the preceding transition can do this work. See the [section-opening guidance](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/main-text.md#motivate-section-and-subsection-openings).
+
+Aim for section and subsection titles under five words. Use familiar labels for navigation and brief, parallel phrases for substantive topics. Give a heading more words when precision requires them. See the [heading guidance](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/main-text.md#section-and-subsection-titles).
+
 ---
 
 ## Writing Pipeline
@@ -29,15 +37,15 @@ Keep the core pipeline applicable across report types. Load specialized checks o
 
 ### Abstract
 
-Write last, place first.
+Finalize after the findings stabilize and place the abstract first.
 
-**Abstract funnel:** Organize the abstract in this order:
+Build the abstract around the main answer. Combine or reorder these moves as needed.
 
-1. **Motivation:** Open with the main real-world phenomenon or headline finding and its central tension (economic when relevant). Deliver information rather than a definition, disclaimer, or design history.
-2. **Research object:** In one short sentence, state what the report measures—for example, supply, coverage, quality, demand, or usage—where, and in relation to its core explanatory dimensions. Prefer *“This report studies X on Y in relation to A, B, and C”* over a list of every subquestion; let the findings reveal the detailed structure.
-3. **Data scope:** State the data source, observation period, population or unit, and essential dataset counts. Counts that define the sample belong here, not among the findings.
-4. **Findings:** When there are several, write *“We find N things:”* and number them **(1)** through **(N)**. Each finding should answer a substantive question, stand on its own, and include a headline magnitude when available. Use one brief sentence per substantive section; a report with N core questions should normally have N corresponding findings. Do not present a data limitation as an extra finding.
-5. **Significance:** Close with what this report or module adds to the whole paper’s argument.
+1. **Motivation.** Establish the phenomenon, question, or decision that makes the answer matter. A headline finding can introduce the tension.
+2. **Research object.** State what the report measures and give the setting and comparison needed to understand the answer.
+3. **Data scope.** Include the source, period, population or unit, and counts needed to understand what the evidence represents. Put the full sample accounting in Data & Sample.
+4. **Findings.** State the central answer and the findings that change or explain it. Give headline magnitudes with the units and comparison needed to interpret them. Number findings when readers need to refer to them individually.
+5. **Significance.** Close with what the findings change about the reader's understanding, a decision, or the larger project.
 
 **Abstract clarity test:** Use technical terms selectively. Keep a specialized term when it names a necessary empirical construct, but define it in plain language on first use. Avoid unexplained compound labels such as “zero-inclusive frame,” “risk set,” or “left-censored stock”: replace them with the underlying population, time limitation, or measurement rule, or immediately gloss the term. Remove internal shorthand when it adds no precision.
 
@@ -84,27 +92,17 @@ Do not place sample counts, empirical findings, regression specifications, or in
 
 ### §3 Findings
 
-Organize Findings by subquestion:
+Order findings so each one prepares readers for the next. Add a subsection for a distinct substantive question. Use short descriptive headings that name the outcome, group, relationship, or process, such as *Regional Coverage* or *Usage by Age*. Develop the answer in the prose.
 
-```text
-3. Findings
-   3.1 {Message-bearing answer to subquestion 1}
-   3.2 {Message-bearing answer to subquestion 2}
-   3.3 {Message-bearing answer to subquestion 3}
-```
+1. **Question and purpose.** Establish what the analysis will resolve and why that matters. Carry forward any question and rationale already supplied by the preceding transition.
+2. **Empirical setup.** Give the comparison and method details readers need to interpret the evidence. Explain changes in sample, unit, or specification that affect the answer. Refer to shared methods when they already supply the context.
+3. **Evidence and meaning.** State the finding, give a meaningful magnitude and comparison, and explain what follows. Use a table or figure when it helps readers see the evidence and point to the relevant values or patterns. Report null and mixed findings with enough information about precision to interpret them. Match the strength of the claim to the design.
 
-Give each core subquestion one subsection. During planning, a neutral subquestion may serve as a placeholder; in the finished report, replace it with a concise answer that names the subject, outcome, and empirical pattern. Report null or mixed patterns honestly, use causal language only when the design supports it, and keep samples, specifications, and estimators out of the heading. Do not restate the title in the prose. Within each subsection, use this sequence:
-
-1. **Empirical setup:** In one compact paragraph, state the method and only the choices needed to read the result: the analysis-specific sample if it differs from §1, unit of observation, outcome and explanatory variables, specification, controls or fixed effects, and uncertainty method. Explain why a different subset is used.
-2. **Exhibit lead:** Introduce each figure or table with the finding it establishes; do not leave readers to infer why it appears.
-3. **Figure or table:** Show the main empirical object. If several objects answer the same subquestion, introduce each one and follow it immediately with its description.
-4. **Description:** State what the object shows: direction, headline magnitude, uncertainty, and effect size where relevant. Lead with the result and calibrate the language to descriptive, associational, or causal evidence. Do not add mandatory Question, Interpretation, Takeaway, or Qualification blocks.
-
-Back-reference §2 for any self-defined or uncommon metric on every appearance. Flag deviations from the planned analysis as exploratory.
+These steps can share a paragraph or span several. Put heterogeneity, benchmarks, sensitivity checks, and limitations beside the finding they explain or qualify. Give them a separate section when they answer a distinct question or need sustained treatment. Point readers to §2 or the suite's shared definitions when they need a measure's definition. Flag deviations from the planned analysis as exploratory. See the [Results guide](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/sections/results.md) for developing connected findings.
 
 #### Exhibit discipline
 
-- Write the subsection's logical claims before selecting exhibits. Assign each principal claim one primary figure or table; add another only when it supplies distinct evidence. Every exhibit must answer the subsection question and support a substantive takeaway. Give its title a clear subject and empirical message, calibrated to descriptive, associational, or causal evidence. Remove exhibits that add only peripheral description.
+- Identify the main findings before selecting displays. Use a figure for a pattern, a table for precise comparisons, or a sentence for a simple contrast. One display can support several connected claims. Use short descriptive titles that name the quantity and comparison, calibrated to the evidence. See [exhibit titles](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/sections/results.md#exhibit-titles-and-panel-subtitles).
 - Disclose units in three complementary layers: use the axis label or table heading for the metric and aggregation; the LaTeX caption or panel subtitle for the population or analytical object; and the note for what one observation represents, the universe, denominator, sample size or missing-data coverage, and exclusions. For example: axis **Median parameters per foundation model**; panel subtitle **Foundations adopted for low-market languages**; note **Unit: one registry-recognized foundation model; 25 of 27 adopted foundations have measured parameter counts.** Do not repeat the same text across all three layers.
 - For comparable panels, generate each panel independently and combine them under one figure number only when they jointly establish one argument and use compatible units, populations, denominators, and scales. Otherwise use separate figure floats.
 - For combined figures, default to **1 × 2** for two panels and **2 × 2** for four panels (rows × columns). Prefer these compact arrangements over **2 × 1**; stack two panels only when they need the extra width to remain readable. Follow visualization's [panel layout guidance](../visualization/SKILL.md#panel-layout) for sizing and alignment.
@@ -134,8 +132,7 @@ Notes: This figure/table shows [outcome] for [population and period]; one observ
 
 ### §N Heterogeneity *(if applicable)*
 
-**Analysis:** subgroup breakdown by the most theoretically motivated dimensions (platform, user type, time window, geography).
-**Takeaway:** where the effect is largest, smallest, or absent; whether heterogeneity is consistent with the proposed mechanism.
+Explain why the subgroup comparison matters and report what it establishes. Support claims about differences across groups with evidence on the contrast itself. Relate the pattern to a proposed mechanism when the evidence bears on it.
 
 ### §N Benchmark (if applicable)
 
@@ -147,26 +144,20 @@ Notes: This figure/table shows [outcome] for [population and period]; one observ
 | [Prior work]   | …      | …    | …          | …     |
 
 Flag **data differences** (time period, sample size, selection mechanism, geography, platform) and **measure differences** (numerator/denominator, aggregation level, behavioral vs. self-reported) for each comparator.
-**Takeaway:** alignment or divergence explained in 2–4 sentences. Name the most plausible explanation if estimates diverge.
+
+Explain what the comparison establishes and how differences in data or measurement affect its interpretation. Identify explanations for divergence when the evidence supports them.
 
 ### §N Limitations *(if applicable)*
 
-**Analysis:** enumerate threats to validity — identification assumptions violated, sample selection, measurement error, generalizability.
-**Takeaway:** which limitation would most change the conclusion if addressed; suggested next steps.
+Explain which limitations matter for the conclusion, how they could change it, and what evidence would help resolve them. State where the finding applies when scope affects its use.
 
 ---
 
-## Paper-section Templates
+## Manuscript Handoff
 
-The Writing Pipeline above structures an *internal report*. These templates structure *paper sections* for a journal submission — a different audience and stage. Use paper-writing's [claim-to-source check](../paper-writing/references/review-checks.md#claim-to-source-check) when drafting from raw artifacts, resolving discrepancies, or providing an evidence audit.
+Use the report's findings and source locators as inputs when invoking paper-writing to draft manuscript sections. Follow its [section guides](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/SKILL.md) for structure and journal requirements.
 
-| Section | Slots |
-|---|---|
-| **Methods** | Design, sample, measures, analysis plan, ethics |
-| **Results** | Descriptive stats, main findings, robustness — use §3 Findings above for slot-level structure |
-| **Discussion** | Summary, theoretical contribution, practical implications, limitations, future research |
-
-Identify essential missing source material. Use placeholders in unfinished drafts or report unresolved items outside clean prose, following the [claim-to-source check](../paper-writing/references/review-checks.md#claim-to-source-check). Keep verified citations and use source locators suited to the evidence.
+Use the [claim-to-source check](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/review-checks.md#claim-to-source-check) when drafting from raw outputs, resolving discrepancies, or auditing evidence. Keep verified citations and mark essential gaps in working drafts or raise them outside clean prose.
 
 ---
 
@@ -185,16 +176,14 @@ Write brief and to the point — remove word, sentence, or section that adds len
 
 - **One job** — make each paragraph advance one coherent claim and each table or figure supply one distinct piece of evidence. Split unrelated claims; remove duplicated exhibits and process narration.
 - **Current design** — describe the implemented design and findings directly. Mention superseded versions only when the comparison is substantively useful.
-- **Abstract integrity** — every abstract claim maps to a section.
+- **Abstract integrity** — support every abstract claim in the report.
 - **Technical terms** — do not remove a term solely because it is specialized. Keep it when it names a necessary empirical construct, but define it in the same sentence in ordinary language. Remove internal shorthand with no common use when it adds no precision. After one reading, a reader outside the field should be able to state what is counted, who is included, and why the distinction matters.
 - **Scale consistency** — flag when effect sizes across analyses are on different scales (pp vs. log-odds vs. standardized).
 - **Data provenance** — record when data was pulled and which script cleaned it; *"recent data"* is not recoverable.
 - **Concrete over vague** — "N = 14,203; 47 duplicates removed" beats "the dataset was cleaned."
-- **Pair estimates with uncertainty** — always SE or 95% CI alongside a point estimate. — *Gelman*
+- **Uncertainty** — pair inferential estimates with the relevant interval or standard error in the prose or accompanying exhibit. Discuss precision when it changes the substantive answer.
 - **Practical significance** — report effect sizes; state whether the result clears a meaningful threshold.
 - **Confirmatory vs. exploratory** — label post-hoc findings explicitly; the same data cannot generate and test a hypothesis.
 - **Flag threats** — name the main concern.
 - **Explicit grammar** — attach modifiers to the object they describe. When several clauses concern the same outcome, name that outcome as the grammatical subject.
-- **List structure** — organize analysis as a bulleted or numbered list; avoid prose paragraphs where a list suffices. Use prose when a list would fragment the argument.
-- **Highlight keywords** — write in normal phrases and sentences, but bold key terms, numbers, and conclusions: "**Video** posts average **8.3%** engagement vs. **2.2%** for text — a **3.8× gap**."
-- **Arrow for logic** — use → to show reasoning chains: "high churn → low LTV → unprofitable segment."
+- **Report format** — use connected prose to develop findings and their interpretation. Use lists for findings readers need to reference separately, short summaries, or audit items. Use arrows to show documented sequences, such as sample construction.
