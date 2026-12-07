@@ -48,7 +48,7 @@ A table is read, not glanced at: it exists to let the reader find an exact numbe
 - **Declutter.** booktabs rules only (`\toprule` / `\midrule` / `\bottomrule`), thin and light; **no vertical rules, ever**; group rows with indented stubs and trimmed `\cmidrule(lr)`, not lines; white space over shading.
 - **Keep uncertainty with its estimate.** In model columns, place parenthesized SEs directly below their coefficients by default. Keep any reported CI adjacent to its estimate and follow the journal's layout when specified. Put observation counts, specification indicators, and fit statistics in labeled rows below the estimates.
 - **Numbering.** In a report or manuscript, default to **Table 1, Table 2** in order of first mention, independent of figure numbering. Follow the document's template and venue requirements. A standalone table can use a short title alone.
-- **Caption and notes.** Put a short descriptive caption above the table. In LaTeX, let `\caption` assign the number, place `\label` after it, and refer to the table with `\ref`. Put any needed notes in one paragraph below the table. See [The Notes block](#the-notes-block).
+- **Caption and notes.** Put the short descriptive caption, including its table number, above the table. In LaTeX, let `\caption` assign the number, place `\label` after it, and refer to the table with `\ref`. Put any needed notes in one paragraph below the table. See [The Notes block](#the-notes-block).
 
 ---
 
@@ -98,7 +98,7 @@ Place the remaining content earlier in the same paragraph, in the order below. T
 
 So "add a note that the sample drops 2020" slots into **Scope/Specification near the beginning**. "We now cluster at the state level" **replaces the existing parenthetical key** before the legend. A new abbreviation joins the **Definitions** sentences. When editing an existing notes block, insert content by type and retain a single paragraph, with the applicable inference key and legend at the end.
 
-**Figures use the same note, written in the TeX caption/note.** The visualization skill keeps text *out* of the image, so a figure's "note" lives in the LaTeX float, not the PNG. Same menu as above, plus figure-specific items: what error bars or bands represent (95% CI, ±1 SE, bootstrap reps) and the SE type behind them; binning / bandwidth / kernel / smoother; what each series, color, or reference line is when not directly annotated; N and number of clusters; axis units or scale when non-obvious. See [`../visualization/SKILL.md`](../visualization/SKILL.md).
+**Figures use the same notes format.** Put the numbered caption above the figure and the notes paragraph below it in the LaTeX float. Add any details needed to read the figure, including what error bars or bands represent, the inference method or number of clusters, binning or smoothing, meanings of unlabelled marks, and any units or sample information missing from the axes and caption. See [visualization](../visualization/references/annotations.md#exhibit-titles-and-latex-panels).
 
 ### Concise notes without defensive prose
 
@@ -160,7 +160,7 @@ Two layers, in order:
 - In the rendered table, peer column headings with different line counts are vertically centered within their shared row, preserve their horizontal alignment, and sit below any separate higher-level group-heading row
 - At the intended display size, the chosen orientation supports the main comparison, estimates and intervals fit intact, and type remains readable
 - Wrapped text stays within its cell. On a continued page, column headings repeat and each estimate stays with its uncertainty.
-- In the assembled document, the table number follows the document convention and its text references resolve to the correct table
+- In the assembled document, the numbered caption is above the table and any notes are below it, subject to the document's required style. Cross-references resolve to the correct table.
 - Inference notes match the source method and clustering dimensions; observation units and influence-score mechanics do not substitute for an explicit clustering statement
 - Notes retain information needed to interpret the display and omit redundant qualifications, generic disclaimers, and internal verification commentary
 - When present, notes render as one paragraph with one "Notes:" label, no forced line breaks or separate items, and the applicable parenthetical key followed by the significance legend inline at the end

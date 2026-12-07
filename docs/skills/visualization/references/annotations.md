@@ -94,6 +94,8 @@ Apply the shared [concise-note guidance](../../tables/SKILL.md#concise-notes-wit
 
 ## Exhibit titles and LaTeX panels
 
+By default, place the numbered caption above the figure or above all panels in a combined figure. Place any needed notes underneath the plot area as one paragraph beginning with italic *Notes:*. Use the document template or venue's required format when specified. See the [single-panel LaTeX example](recipes.md#latex-figure).
+
 Plan the wording with the figure specification, even though the title is typeset outside the image. Use a short descriptive title that identifies the quantity or analytical object and the comparison that matters. These are adaptable examples, not required formulas:
 
 | Display | Possible TeX title | Labels that complete the meaning |
@@ -111,7 +113,7 @@ The [focused exemplar audit](../../paper-writing/references/evidence/figure-titl
 
 For combined figures, give the shared `\caption{}` the common subject and let short, parallel panel subtitles identify what changes. For example, `Effects on employment by baseline characteristics` can have `(a) Age` and `(b) Education`; if outcomes vary instead, use outcome names as panel subtitles. Retain enough local axis wording to decode each panel. Do not repeat the entire shared title in every panel or use generic subtitles such as `Results` or `Change`.
 
-Keep the title, panel letters/subtitles, and notes in TeX. Use the manuscript's existing subfigure mechanism and let it number panels; do not also bake letters into the PDFs or type a second letter into an automatically numbered subtitle. Place each `\label{fig:...}` after its corresponding `\caption{}` (including subcaptions); these are stable cross-reference identifiers, not visible titles. Put common definitions in one shared note and identify panel-specific scales, samples, reference groups, or models explicitly by panel letter. Follow the document's caption placement and capitalization conventions. Check the title, panel references, and note against the actual panel order in the compiled document.
+Keep the title, panel letters/subtitles, and notes in TeX. Use the manuscript's existing subfigure mechanism and let it number panels; do not also bake letters into the PDFs or type a second letter into an automatically numbered subtitle. Place each `\label{fig:...}` after its corresponding `\caption{}` (including subcaptions); these are stable cross-reference identifiers, not visible titles. Put common definitions in one shared note and identify panel-specific scales, samples, reference groups, or models explicitly by panel letter. Check caption and note placement and verify that panel references match the compiled document.
 
 ## Collision and clipping
 
