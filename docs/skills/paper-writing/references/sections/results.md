@@ -62,7 +62,13 @@ When drawing a conclusion across many outcomes or subgroups, describe the overal
 
 Choose a figure for a pattern, a table for precise comparisons, or a compact numerical statement for a simple contrast. One display can support several connected claims. Refine an existing display before adding another and explain unfamiliar encodings.
 
-Use captions and notes for units, samples, benchmarks, transformations, and uncertainty conventions; use prose for the implication. Explain constructed values and distinguish confidence intervals from dispersion or scenario ranges. Make uncertainty legible and keep repeated magnitudes consistent in value and rounding.
+Use captions and notes for units, samples, benchmarks, transformations, and uncertainty conventions. Use prose for the implication. Explain constructed values and distinguish confidence intervals from dispersion or scenario ranges. Make uncertainty legible and keep repeated magnitudes consistent in value and rounding.
+
+### Numbering and notes
+
+Default to **Table 1, Table 2** and **Figure 1, Figure 2** as separate sequences, each in order of first mention in the manuscript. Refer to each display by number. Follow the manuscript template and venue requirements. In LaTeX, place `\label` after `\caption` and use `\ref` for the number.
+
+When the title and labels alone leave details readers need, put a concise notes paragraph directly below the display. Use lowercase superscript letters for notes tied to specific table entries. Follow the [notes guidance](../../../tables/SKILL.md#the-notes-block) for note order and inference wording.
 
 ### Exhibit titles and panel subtitles
 

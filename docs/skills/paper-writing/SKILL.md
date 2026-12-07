@@ -27,6 +27,7 @@ Then load only the section guidance needed for the task:
 | Conceptual framework or theoretical development | [Conceptual Framework](references/sections/conceptual-framework.md) |
 | Setting, data, measurement, design, or estimation | [Data and Methods](references/sections/data-and-methods.md) |
 | Findings, mechanisms, or heterogeneity | [Results](references/sections/results.md) |
+| Table or figure numbering and notes | [Numbering and notes](references/sections/results.md#numbering-and-notes) |
 | Figure/exhibit titles, captions, or panel subtitles | [Exhibit titles](references/sections/results.md#exhibit-titles-and-panel-subtitles) |
 | Discussion or conclusion | [Discussion](references/sections/discussion.md) |
 

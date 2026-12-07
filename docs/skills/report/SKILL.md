@@ -12,7 +12,7 @@ allowed-tools: Read, Edit, Write
 **Takeaway:** What we conclude — practical significance, flag concerns.
 ```
 
-Use the Quick Template for single-step skill outputs (a scraping run, an annotation batch, an EDA). Use the Writing Pipeline below for multi-section analysis reports.
+Use the Quick Template for single-step skill outputs (a scraping run, an annotation batch, an EDA). A standalone display can use a short title alone. Use the Writing Pipeline below for multi-section analysis reports.
 
 Keep the core pipeline applicable across report types. Load specialized checks only when relevant:
 
@@ -91,31 +91,31 @@ These steps can share a paragraph or span several. Put heterogeneity, benchmarks
 #### Exhibit discipline
 
 - Identify the main findings before selecting displays. Use a figure for a pattern, a table for precise comparisons, or a sentence for a simple contrast. One display can support several connected claims. Use short descriptive titles that name the quantity and comparison, calibrated to the evidence. See [exhibit titles](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/paper-writing/references/sections/results.md#exhibit-titles-and-panel-subtitles).
+- Throughout the report, number tables and figures in separate sequences by first mention in the text, using **Table 1, Table 2** and **Figure 1, Figure 2**. Refer to each display by its number. In LaTeX, put `\label` after `\caption` and use `\ref` for the number. Follow any existing template or course, venue, or user requirements.
 - Disclose units in three complementary layers: use the axis label or table heading for the metric and aggregation; the LaTeX caption or panel subtitle for the population or analytical object; and the note for what one observation represents, the universe, denominator, sample size or missing-data coverage, and exclusions. For example: axis **Median parameters per foundation model**; panel subtitle **Foundations adopted for low-market languages**; note **Unit: one registry-recognized foundation model; 25 of 27 adopted foundations have measured parameter counts.** Do not repeat the same text across all three layers.
 - For comparable panels, generate each panel independently and combine them under one figure number only when they jointly establish one argument and use compatible units, populations, denominators, and scales. Otherwise use separate figure floats.
 - For combined figures, default to **1 × 2** for two panels and **2 × 2** for four panels (rows × columns). Prefer these compact arrangements over **2 × 1**; stack two panels only when they need the extra width to remain readable. Follow visualization's [panel layout guidance](../visualization/SKILL.md#panel-layout) for sizing and alignment.
 - Before accepting an exhibit, verify that the code's aggregation level, axis or column heading, LaTeX caption or panel subtitle, prose, and note all describe the same unit. Never alternate casually among units such as languages, repositories, models, and foundation models.
 - Audit the meaning of every visual mark: distinguish observed from fitted values, levels from differences, and uncertainty from descriptive spread in the legend, note, or caption. Check that lines, points, shading, intervals, and labels match those meanings.
-- After compiling the report under **TeX Build and Cleanup**, inspect each figure in the compiled document; labels that work in a standalone file may be clipped or unreadable after scaling.
+- After compiling the report, check that display numbers follow the document convention and cross-references resolve to the intended displays. Inspect each figure in the compiled document for readable, unclipped labels.
 - When dropping an analysis, remove its prose, definitions used only by that analysis, code that generates it, generated output files, and cross-references—not merely its LaTeX input.
 
 #### Figure and table notes
 
-Use notes below figures and tables to make each object understandable on its own. Put compact methodology in the note when it applies only to that object; keep shared methods, identification logic, assumptions, and substantive argument in the main text.
+When readers need details beyond the title and labels, put one concise notes paragraph directly below the display. Include methodology specific to the display and explain the details needed to read it on its own. Keep shared methods, identification logic, assumptions, and substantive argument in the main text.
 
-Write notes in this order, omitting items that do not apply:
+Use the applicable items in this order:
 
-1. What the figure or table shows, including the population, time period, and what one observation represents.
-2. How to read panels, axes, lines, rows, or columns; define displayed variables, transformations, units, denominators, and reference categories.
-3. The local empirical setup: estimand or specification, treatment and comparison groups, controls, fixed effects, weights, and sample restrictions.
-4. How uncertainty is computed and displayed: SE or confidence interval, clustering level, and significance markers if used.
-5. Sample size, missing-data coverage, or exclusions that materially affect interpretation.
-6. **Source:** data or external source, placed last.
+1. **Scope.** Identify the population, time period, observation unit, and any material sample size, coverage, or exclusions.
+2. **Specification.** State the estimand, comparison, and relevant controls, fixed effects, or weights.
+3. **Definitions.** Explain measures, transformations, units, denominators, reference categories, and how to read panels or markings.
+4. **Source.** Identify the data or external source when needed. Point to a section or appendix for further detail when helpful.
+5. **Inference.** Explain the SEs or intervals and any clustering. End with the significance legend when the display uses stars.
 
-Use lowercase superscript letters for notes tied to specific table entries. Follow the target journal's convention for significance markers. A note may point to §1, §2, or an appendix for full details, but it must still define what the reader sees.
+Use lowercase superscript letters for notes tied to specific table entries. Follow the target journal's convention for significance markers.
 
 ```text
-Notes: This figure/table shows [outcome] for [population and period]; one observation is [unit]. [Explain panels or columns and define displayed measures, units, and denominators.] Estimates use [specification, controls/fixed effects, weights, and sample restriction]. [State N, coverage, or exclusions when material.] [SE/CI] are [method and clustering level]. Source: [data or citation].
+Notes: [Population, period, observation unit, and material coverage.] [Specification.] [Measures and display conventions.] Source: [data or citation]. [Uncertainty and clustering.] [Significance legend.]
 ```
 
 ### §N Heterogeneity *(if applicable)*

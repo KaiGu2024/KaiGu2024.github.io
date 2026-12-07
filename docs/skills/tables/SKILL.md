@@ -47,7 +47,8 @@ A table is read, not glanced at: it exists to let the reader find an exact numbe
 - **Vertically center peer column headings.** When single-line and multiline headings share a header row, center them vertically within that row while preserving their horizontal alignment. Keep higher-level group headings in a separate row.
 - **Declutter.** booktabs rules only (`\toprule` / `\midrule` / `\bottomrule`), thin and light; **no vertical rules, ever**; group rows with indented stubs and trimmed `\cmidrule(lr)`, not lines; white space over shading.
 - **Keep uncertainty with its estimate.** In model columns, place parenthesized SEs directly below their coefficients by default. Keep any reported CI adjacent to its estimate and follow the journal's layout when specified. Put observation counts, specification indicators, and fit statistics in labeled rows below the estimates.
-- **Title above; notes form one paragraph.** Caption above the table, neutral. Order the notes by type within a single continuous paragraph, ending with the SE/clustering ("…in parentheses") key followed by the significance legend, when applicable. Additions slot in by type before that ending. See [The Notes block](#the-notes-block) below.
+- **Numbering.** In a report or manuscript, default to **Table 1, Table 2** in order of first mention, independent of figure numbering. Follow the document's template and venue requirements. A standalone table can use a short title alone.
+- **Caption and notes.** Put a short descriptive caption above the table. In LaTeX, let `\caption` assign the number, place `\label` after it, and refer to the table with `\ref`. Put any needed notes in one paragraph below the table. See [The Notes block](#the-notes-block).
 
 ---
 
@@ -83,7 +84,7 @@ Put clustering level and any supplied cluster count in the notes by default, not
 
 ## The Notes block
 
-A table's notes display as **one continuous paragraph**, beginning with *Notes:* once. Use sentences to organize the content by type. Allow automatic line wrapping to the table width, but do not insert paragraph breaks, forced line breaks, bullets, or separate note items. In LaTeX, use one `\item` inside `tablenotes`; in HTML, use one `<p>`. The paragraph ends with the following information when applicable:
+Add a notes block when readers need details beyond the caption, labels, and table body. Set it directly below the table as **one continuous paragraph**, beginning with *Notes:* once. Let the paragraph wrap to the table width. In LaTeX, use one `\item` inside `tablenotes`. In HTML, use one `<p>`. For a note tied to a specific entry, use the same lowercase superscript letter on the entry and its explanation. End the paragraph with the following information when applicable:
 
 - **Final content — the significance legend.** `*** p<0.01, ** p<0.05, * p<0.1` (per the journal's cutoffs above). Keep it inline at the end of the paragraph when the table uses significance stars.
 - **Immediately before the legend — the parenthetical key.** What the parentheses hold and the dispersion details: *what's in parentheses* (SE, t-stat, or CI), the *SE type* (robust / clustered / bootstrap, with reps), the *clustering level*, and the *number of clusters*. E.g. *"Robust standard errors clustered at the firm level (142 clusters) in parentheses."* It precedes the legend so readers learn what the parentheses contain before interpreting the stars. If there are no stars, this key ends the paragraph; omit it when there are no parenthetical statistics to explain.
@@ -158,9 +159,10 @@ Two layers, in order:
 - Regression column or panel headers identify the substantive outcomes and necessary units. If outcomes occupy the leftmost column, verify that each row summarizes a comparable set of results by outcome. Keep measurement qualifications grounded in the source.
 - In the rendered table, peer column headings with different line counts are vertically centered within their shared row, preserve their horizontal alignment, and sit below any separate higher-level group-heading row
 - At the intended display size, the chosen orientation supports the main comparison, estimates and intervals fit intact, and type remains readable
+- In the assembled document, the table number follows the document convention and its text references resolve to the correct table
 - Inference notes match the source method and clustering dimensions; observation units and influence-score mechanics do not substitute for an explicit clustering statement
 - Notes retain information needed to interpret the display and omit redundant qualifications, generic disclaimers, and internal verification commentary
-- Notes render as one paragraph with one "Notes:" label, no forced line breaks or separate items, and the applicable parenthetical key followed by the significance legend inline at the end
+- When present, notes render as one paragraph with one "Notes:" label, no forced line breaks or separate items, and the applicable parenthetical key followed by the significance legend inline at the end
 
 If a check fails, repair the formatting from the source and repeat the affected checks. If the source cannot resolve the discrepancy, report it outside the publication note and leave the output unverified. Do not emit a table as final until the checks pass; a more attractive layout cannot compensate for an incorrect association.
 
