@@ -49,7 +49,7 @@ A table is read, not glanced at: it exists to let the reader find an exact numbe
 - **Keep uncertainty with its estimate.** In model columns, place parenthesized SEs directly below their coefficients by default. Keep any reported CI adjacent to its estimate and follow the journal's layout when specified. Put observation counts, specification indicators, and fit statistics in labeled rows below the estimates.
 - **Numbering.** In a report or manuscript, default to **Table 1, Table 2** in order of first mention, independent of figure numbering. Follow the document's template and venue requirements. A standalone table can use a short title alone.
 - **Type.** Use the document's body font for table headers, entries, and notes. In a 12 pt report, set these in 10 pt by default (`\footnotesize` in standard 12 pt LaTeX `article`). Follow the document's template and venue requirements.
-- **Caption and notes.** Put the short descriptive caption, including its table number, above the table. In LaTeX, let `\caption` assign the number, place `\label` after it, and refer to the table with `\ref`. Put any needed notes in one paragraph below the table. See [The Notes block](#the-notes-block).
+- **Caption and notes.** Put the short descriptive caption above the table at body-text size, with only the label and number in bold (**Table 1:**). In LaTeX, let `\caption` assign the number, place `\label` after it, and refer to the table with `\ref`. Put any needed notes in one single-spaced paragraph below it. See [The Notes block](#the-notes-block).
 
 ---
 
@@ -85,7 +85,9 @@ Put clustering level and any supplied cluster count in the notes by default, not
 
 ## The Notes block
 
-Add a notes block when readers need details beyond the caption, labels, and table body. Set it directly below the table as **one continuous paragraph**, beginning with *Notes:* once. Let the paragraph wrap to the table width. In LaTeX, use one `\item` inside `tablenotes`. In HTML, use one `<p>`. For a note tied to a specific entry, use the same lowercase superscript letter on the entry and its explanation. End the paragraph with the following information when applicable:
+Add a notes block when readers need details beyond the caption, labels, and table body. Set it directly below the table as **one single-spaced paragraph**, beginning once with italic *Notes:* followed by regular text. Use the table width or the text width, whichever makes the note easier to read. Let the lines wrap naturally. State shared details once and identify any differences by column or panel within the paragraph. For a note tied to a specific entry, use the same lowercase superscript letter on the entry and its explanation.
+
+In LaTeX, use one `\item` inside `tablenotes` for a table-width note. For a text-width note, put the paragraph in a `\linewidth` minipage after `threeparttable` inside the same float. In HTML, use one `<p>`. End the paragraph with the following information when applicable:
 
 - **Final content — the significance legend.** `*** p<0.01, ** p<0.05, * p<0.1` (per the journal's cutoffs above). Keep it inline at the end of the paragraph when the table uses significance stars.
 - **Immediately before the legend — the parenthetical key.** What the parentheses hold and the dispersion details: *what's in parentheses* (SE, t-stat, or CI), the *SE type* (robust / clustered / bootstrap, with reps), the *clustering level*, and the *number of clusters*. E.g. *"Robust standard errors clustered at the firm level (142 clusters) in parentheses."* It precedes the legend so readers learn what the parentheses contain before interpreting the stars. If there are no stars, this key ends the paragraph; omit it when there are no parenthetical statistics to explain.
@@ -171,10 +173,11 @@ If a check fails, repair the formatting from the source and repeat the affected 
 ### Step 5 — Emit (compile-ready snippet)
 
 ```latex
-% Example for 12 pt article. Requires booktabs and threeparttable.
+% Example for 12 pt article. Requires booktabs, threeparttable, caption, and setspace.
 % Keep only applicable note content.
 \begin{table}[ht]
 \centering
+\captionsetup{position=top,font=normalsize,labelfont=bf,textfont=normalfont}
 \begin{threeparttable}
 \caption{<from user>}
 \label{tab:<from user>}
@@ -193,7 +196,7 @@ $R^2$    & ... & ... \\
 \end{tabular}
 }
 \begin{tablenotes}[flushleft]
-\footnotesize
+\setstretch{1}\footnotesize
 \item \textit{Notes:} <scope, specification, definitions, source — in reading order, from source/user>. Standard errors clustered at the <level> are in parentheses. ${}^{*}\,p<0.1$, ${}^{**}\,p<0.05$, ${}^{***}\,p<0.01$.
 \end{tablenotes}
 \end{threeparttable}

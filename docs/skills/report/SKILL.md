@@ -102,7 +102,7 @@ These steps can share a paragraph or span several. Put heterogeneity, benchmarks
 
 #### Figure and table notes
 
-When readers need details beyond the title and labels, put one concise paragraph directly below the display, beginning with italic *Notes:* followed by regular text. Include methodology specific to the display and explain the details needed to read it on its own. Keep shared methods, identification logic, assumptions, and substantive argument in the main text.
+When readers need details beyond the title and labels, put one concise, single-spaced paragraph directly below the display, beginning with italic *Notes:* followed by regular text. Use the display width or the text width, whichever makes the note easier to read. State shared details once and identify differences by panel letter or column number within the paragraph. Include the display-specific details readers need to interpret it. Keep shared methods, identification logic, assumptions, and substantive argument in the main text.
 
 Use the applicable items in this order:
 
@@ -160,12 +160,13 @@ Use this preamble with XeLaTeX.
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \usepackage{setspace}
+\usepackage{caption}
 \doublespacing
 ```
 
 ### Display type
 
-Set table headers, table entries, and any table or figure notes in **10 pt Times New Roman**. With the 12 pt `article` setup above, apply `\footnotesize` locally to the table body and each notes block. For a figure note, use `{\footnotesize\raggedright\textit{Notes:} ...\par}` below the graphic. See the [LaTeX table example](../tables/SKILL.md#step-5--emit-compile-ready-snippet).
+Set captions in **12 pt Times New Roman** and bold only the label and number. In the default setup, use `\captionsetup{position=top,font=normalsize,labelfont=bf,textfont=normalfont}` inside the float. Set table headers, table entries, and any table or figure notes in **10 pt Times New Roman** with local `\footnotesize`. For a single-spaced figure note, use `{\setstretch{1}\footnotesize\raggedright\textit{Notes:} ...\par}` below the graphic. See the [LaTeX table example](../tables/SKILL.md#step-5--emit-compile-ready-snippet).
 
 ### Display spacing
 

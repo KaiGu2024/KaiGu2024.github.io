@@ -66,9 +66,9 @@ Use captions and notes for units, samples, benchmarks, transformations, and unce
 
 ### Numbering and notes
 
-Put the numbered caption above each table or figure by default. Use **Table 1, Table 2** and **Figure 1, Figure 2** as separate sequences, each in order of first mention in the manuscript. Refer to each display by number. Follow the manuscript template and venue requirements. In LaTeX, place `\label` after `\caption` and use `\ref` for the number.
+Put the numbered caption above each table or figure by default. Set it at body-text size and bold only the label and number. Use **Table 1, Table 2** and **Figure 1, Figure 2** as separate sequences, each in order of first mention in the manuscript. Refer to each display by number. Follow the manuscript template and venue requirements. In LaTeX, place `\label` after `\caption` and use `\ref` for the number.
 
-When readers need details beyond the title and labels, put one concise paragraph directly below the display, beginning with italic *Notes:* followed by regular text. Use lowercase superscript letters for notes tied to specific table entries. Follow the [notes guidance](../../../tables/SKILL.md#the-notes-block) for note order and inference wording.
+When readers need details beyond the title and labels, put one concise, single-spaced paragraph directly below the display, beginning with italic *Notes:* followed by regular text. State shared details once and identify differences by panel or column within the paragraph. Use lowercase superscript letters for notes tied to specific table entries. Follow the [notes guidance](../../../tables/SKILL.md#the-notes-block) for note order and inference wording.
 
 ### Exhibit titles and panel subtitles
 

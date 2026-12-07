@@ -67,23 +67,23 @@ The scale expansion creates a data-space label rail; the gutter profile adds dev
 
 ### LaTeX figure
 
-In this single-panel example, `graphicx` includes the PDF at its declared width and `caption` places the caption's vertical skip below the title. Use the template's caption setup when supplied. [Caption package manual](https://tug.ctan.org/macros/latex/contrib/caption/caption.pdf#page=14)
+This example uses `graphicx` to include the PDF at its declared width, `caption` for the caption format and spacing, and `setspace` for the single-spaced note. In a 12 pt report, `\footnotesize` sets the note in 10 pt. Follow the template's requirements when supplied. [Caption package manual](https://tug.ctan.org/macros/latex/contrib/caption/caption.pdf#page=14)
 
 ```latex
 \begin{figure}[t]
   \centering
-  \captionsetup{position=top}
+  \captionsetup{position=top,font=normalsize,labelfont=bf,textfont=normalfont}
   \caption{Average referral share by source category}
   \label{fig:referral-share}
   \begin{minipage}{4.5in}
     \includegraphics[width=\linewidth]{fig_referral_share.pdf}\par
     \smallskip
-    {\small\raggedright\textit{Notes:} <Averaging unit, denominator, sample, and source.>\par}
+    {\setstretch{1}\footnotesize\raggedright\textit{Notes:} <Averaging unit, denominator, sample, and source.>\par}
   \end{minipage}
 \end{figure}
 ```
 
-Fill the note with applicable details from the analysis. Follow the [title and panel hierarchy](annotations.md#exhibit-titles-and-latex-panels) for combined figures.
+Fill the note with applicable details from the analysis. For a text-width note, put the note in a `\linewidth` minipage after the plot's minipage inside the same float. Follow the [title and panel hierarchy](annotations.md#exhibit-titles-and-latex-panels) for combined figures.
 
 Inspect the rebuilt report PDF. Generate every report panel as its own script and PDF. Combine panels in LaTeX under one figure number only when they jointly establish one argument and use compatible units, populations, and denominators; otherwise place them in separate floats. Keep panel subtitles, letters, and the shared caption in LaTeX rather than baking them into the image files.
 
