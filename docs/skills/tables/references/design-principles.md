@@ -71,7 +71,15 @@ The reader scanning the table sees words; the reader cross-checking the model fi
 
 ## 4. Alignment & decluttering
 
-**Allocate width before wrapping numbers or shrinking type.** Size numeric columns for their longest complete entry, including signs, significance markers, and interval endpoints. First shorten or wrap row labels and headers while preserving meaning, then adjust cell padding or intercolumn spacing. Keep each estimate and each interval intact; placing an SE or interval below its estimate is a deliberate layout choice, not a reason to split the number or interval itself. If the table still exceeds the available width, revisit orientation or use stacked panels. Preserve readable font sizes and inspect the result at its intended placement size rather than relying on automatic scaling to fit.
+### Cell wrapping
+
+Size numeric columns for the longest complete entry, including the sign, parentheses, interval bounds, and significance or note markers. Keep each entry on one line. An SE or interval can occupy a separate row directly below its estimate. First shorten labels where their meanings stay clear, then wrap longer labels or text cells at words or phrase boundaries. If the table still exceeds the available width, adjust column padding, revisit the orientation, or use stacked panels at a readable type size.
+
+In LaTeX, use a paragraph column such as `>{\raggedright\arraybackslash}p{<width>}` with `array`, or `>{\raggedright\arraybackslash}X` with `tabularx`, for recurring text wrap. For a deliberate break in one right-aligned header, `\makecell[cr]{Monthly\\retention}` with `makecell` keeps both lines in the same cell. [CTAN tabularx](https://ctan.org/pkg/tabularx) · [CTAN makecell](https://ctan.org/pkg/makecell)
+
+If the table needs multiple pages, use the template's multipage table environment, such as `longtable` in a one-column LaTeX document. Repeat the headers on continuation pages. Break between complete rows and keep each coefficient with its accompanying SE or CI on the same page. [CTAN longtable](https://ctan.org/pkg/longtable)
+
+### Alignment and spacing
 
 **Right-align (or decimal-align) numbers.** Numbers are compared right-to-left — ones, then tens, then hundreds — so right alignment puts the digits that matter in register. When a column mixes decimal counts (it shouldn't, per §3, but in mixed-unit descriptive tables it happens), decimal-align instead. Left-align or center only when entries have genuinely different units and there is nothing to compare.
 
@@ -81,7 +89,7 @@ The reader scanning the table sees words; the reader cross-checking the model fi
 
 **booktabs rules only — and few of them.** Use `\toprule`, `\midrule`, `\bottomrule`; nothing else by default. booktabs sets these thicker top/bottom, thinner in the middle, with breathing room around each so superscripts don't collide with the rule above. Add an interior rule only where it does structural work: under the column-number row, under a spanner head (`\cmidrule(lr)`), above a totals row.
 
-**No vertical rules. Ever.** This is not a preference — vertical lines in tables are essentially forbidden in professional typesetting (Chicago Manual; booktabs manual). Column separation is the job of white space, not ink. If columns feel too close, add space (`\addlinespace`, wider column specs), don't add a line.
+**Separate columns with white space.** Adjust `\tabcolsep` or the column specification for horizontal spacing. Use `\addlinespace` for vertical gaps between row groups. [Booktabs manual](https://tug.ctan.org/macros/latex/contrib/booktabs/booktabs.pdf#page=5)
 
 **White space over shading and boxes.** Don't shade, box, or color cells to create structure; let alignment and spacing do it. The one defensible use of shading is light zebra-striping in a very wide table to help the eye track a row across — and even then, say so in the notes. Never use reversed type (white on dark).
 

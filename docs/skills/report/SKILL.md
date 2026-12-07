@@ -163,6 +163,12 @@ Use this preamble with XeLaTeX.
 \doublespacing
 ```
 
+### Display spacing
+
+Place each table or figure with its caption and notes as one display, preferably between paragraphs near its first mention. Use the template's float spacing for a consistent visible gap from the surrounding prose. In LaTeX, `\intextsep` controls the gap above and below an in-text float, `\textfloatsep` the gap between prose and a page-top or page-bottom float, and `\floatsep` the gap between stacked floats at a page edge. Keep these at the template settings unless the compiled layout or a formatting requirement calls for an adjustment. Set any shared adjustments in the preamble. [LaTeX float spacing](https://latexref.xyz/Floats.html#intextsep)
+
+Check adjacent prose, captions, and notes in the compiled PDF. The caption and notes should read as part of the display, with a clear gap between the complete display and the prose. Adjust float placement if the page has a large blank gap.
+
 ## TeX Build and Cleanup
 
 - After every edit to a `.tex` file, immediately compile the affected document before making further writing edits or reporting completion.
