@@ -1,6 +1,6 @@
 ---
 name: report
-description: Use when writing up the result of an analysis, modeling run, or data exploration into a structured deliverable — triggers on "summarize the findings", "write this up", "give me the executive summary", "draft the writeup", "report what we found", as well as explicit "report" requests. Quick Template (Definition / Description / Takeaway) for single-step outputs; Writing Pipeline (Abstract / Data & Sample / Definitions / Findings / Heterogeneity / Benchmark / Limitations) for multi-section reports. Optional modules cover empirical-code validity audits and industry benchmarks.
+description: Use when writing up the result of an analysis, modeling run, or data exploration into a structured deliverable — triggers on "summarize the findings", "write this up", "give me the executive summary", "draft the writeup", "report what we found", as well as explicit "report" requests. Quick Template (Definition / Description / Takeaway) for single-step outputs. Writing Pipeline for short, consolidated reports centered on findings and the data and definitions needed to interpret them. Optional modules cover empirical-code validity audits and industry benchmarks.
 allowed-tools: Read, Edit, Write
 ---
 
@@ -35,21 +35,7 @@ Aim for section and subsection titles under five words. Use familiar labels for 
 
 `Report — {Name}`
 
-### Abstract
-
-Finalize after the findings stabilize and place the abstract first.
-
-Build the abstract around the main answer. Combine or reorder these moves as needed.
-
-1. **Motivation.** Establish the phenomenon, question, or decision that makes the answer matter. A headline finding can introduce the tension.
-2. **Research object.** State what the report measures and give the setting and comparison needed to understand the answer.
-3. **Data scope.** Include the source, period, population or unit, and counts needed to understand what the evidence represents. Put the full sample accounting in Data & Sample.
-4. **Findings.** State the central answer and the findings that change or explain it. Give headline magnitudes with the units and comparison needed to interpret them. Number findings when readers need to refer to them individually.
-5. **Significance.** Close with what the findings change about the reader's understanding, a decision, or the larger project.
-
-**Abstract clarity test:** Use technical terms selectively. Keep a specialized term when it names a necessary empirical construct, but define it in plain language on first use. Avoid unexplained compound labels such as “zero-inclusive frame,” “risk set,” or “left-censored stock”: replace them with the underlying population, time limitation, or measurement rule, or immediately gloss the term. Remove internal shorthand when it adds no precision.
-
-Keep it brief and use plain language. Cap at 250 words total and devote most of the space to the principal quantified findings and their interpretation. Omit process narration—source transitions, alternative filters, internal code systems, thresholds, and superseded designs—unless it is essential to understand a headline result. Put operational caveats in a data footnote when they qualify a measure without changing the report’s headline. Reserve the abstract for limitations that change the headline interpretation; do not end with a long non-identification disclaimer.
+Start the report body directly after the title. Give the purpose in a sentence when readers need orientation, then use the sections below as needed. Keep related evidence, interpretation, and qualifications together.
 
 ### §1 Data & Sample
 
@@ -176,7 +162,6 @@ Write brief and to the point — remove word, sentence, or section that adds len
 
 - **One job** — make each paragraph advance one coherent claim and each table or figure supply one distinct piece of evidence. Split unrelated claims; remove duplicated exhibits and process narration.
 - **Current design** — describe the implemented design and findings directly. Mention superseded versions only when the comparison is substantively useful.
-- **Abstract integrity** — support every abstract claim in the report.
 - **Technical terms** — do not remove a term solely because it is specialized. Keep it when it names a necessary empirical construct, but define it in the same sentence in ordinary language. Remove internal shorthand with no common use when it adds no precision. After one reading, a reader outside the field should be able to state what is counted, who is included, and why the distinction matters.
 - **Scale consistency** — flag when effect sizes across analyses are on different scales (pp vs. log-odds vs. standardized).
 - **Data provenance** — record when data was pulled and which script cleaned it; *"recent data"* is not recoverable.
