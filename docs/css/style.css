@@ -139,12 +139,11 @@ main {
 }
 
 .home-intro {
-  --bio-width: 35rem;
-  --side-min: calc(var(--portrait-size) + 1.5rem);
+  --side-min: calc(var(--portrait-size) + 2rem);
   display: grid;
   grid-template-columns:
     minmax(var(--side-min), 1fr)
-    minmax(0, var(--bio-width))
+    minmax(0, 32rem)
     minmax(var(--side-min), 1fr);
   align-items: start;
 }
@@ -627,7 +626,7 @@ footer {
   .home .nav-name { inline-size: auto; }
 
   .home-intro {
-    grid-template-columns: minmax(0, var(--bio-width));
+    grid-template-columns: minmax(0, 35rem);
     justify-content: center;
     row-gap: 1.5rem;
   }
