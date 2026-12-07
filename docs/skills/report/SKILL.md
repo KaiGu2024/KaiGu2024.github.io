@@ -149,10 +149,24 @@ Use the [claim-to-source check](https://github.com/KaiGu2024/KaiGu2024.github.io
 
 ---
 
+## LaTeX Format
+
+Default to **12 pt Times New Roman with double-spaced body text** for new LaTeX reports. Follow the document's existing template or any course, venue, or user formatting requirements when supplied.
+
+Use this preamble with XeLaTeX.
+
+```latex
+\documentclass[12pt]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{setspace}
+\doublespacing
+```
+
 ## TeX Build and Cleanup
 
 - After every edit to a `.tex` file, immediately compile the affected document before making further writing edits or reporting completion.
-- Use the document's documented build command. For context reports, run `pdflatex -interaction=nonstopmode -halt-on-error <file>.tex` twice from that report directory.
+- Use the document's documented build command. For the preamble above, run `xelatex -interaction=nonstopmode -halt-on-error <file>.tex` twice from the report directory. For an existing pdfLaTeX context report, run `pdflatex` twice with the same options.
 - If a TeX compiler is unavailable or the build fails, report the source/PDF mismatch explicitly and do not present the PDF as current.
 - After a successful build, remove only that document's generated intermediates: `.aux`, `.bbl`, `.bcf`, `.blg`, `.fdb_latexmk`, `.fls`, `.lof`, `.log`, `.lot`, `.out`, `.run.xml`, `.synctex.gz`, and `.toc`. Keep the `.tex` source and final `.pdf`. Retain the affected `.log` only while diagnosing a failed build.
 

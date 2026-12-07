@@ -41,7 +41,7 @@ Return the requested draft, revision, outline, or critique. Keep working notes i
 ## TeX Build and Cleanup
 
 - After every edit to a `.tex` file, immediately compile the affected document before making further writing edits or reporting completion.
-- Use the document's documented build command. For context reports, run `pdflatex -interaction=nonstopmode -halt-on-error <file>.tex` twice from that report directory.
+- Use the document's documented build command. For context reports, follow the [report build guidance](../report/SKILL.md#tex-build-and-cleanup).
 - If a TeX compiler is unavailable or the build fails, report the source/PDF mismatch explicitly and do not present the PDF as current.
 - After a successful build, remove only that document's generated intermediates: `.aux`, `.bbl`, `.bcf`, `.blg`, `.fdb_latexmk`, `.fls`, `.lof`, `.log`, `.lot`, `.out`, `.run.xml`, `.synctex.gz`, and `.toc`. Keep the `.tex` source and final `.pdf`. Retain the affected `.log` only while diagnosing a failed build.
 
