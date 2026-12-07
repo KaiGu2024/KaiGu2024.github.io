@@ -132,6 +132,8 @@ For "this country/firm/domain vs. all others", use the [emphasis hierarchy](refe
 | Causal estimate | Coefficient plot (dot + CI) |
 | Geographic | Choropleth |
 
+**Two comparison axes.** When a continuous outcome is summarized across two variables with a manageable number of categories or meaningful bins, put the comparison variables on x and y to make patterns across their combinations easy to scan. For example, put shared market-size bins on x and technology in labeled rows. Use a labeled fill scale for an overview or direct values for lookup. Keep bin definitions and group order consistent across comparable panels. When precise differences or uncertainty are central, use aligned small multiples with a common outcome scale and show applicable intervals.
+
 ### Color job
 
 Name what color is *for* before picking a palette.
