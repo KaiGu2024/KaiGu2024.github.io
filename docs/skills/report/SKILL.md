@@ -163,6 +163,10 @@ Use this preamble with XeLaTeX.
 \doublespacing
 ```
 
+### Display type
+
+Set table headers, table entries, and any table or figure notes in **10 pt Times New Roman**. With the 12 pt `article` setup above, apply `\footnotesize` locally to the table body and each notes block. For a figure note, use `{\footnotesize\raggedright\textit{Notes:} ...\par}` below the graphic. See the [LaTeX table example](../tables/SKILL.md#step-5--emit-compile-ready-snippet).
+
 ### Display spacing
 
 Place each table or figure with its caption and notes as one display, preferably between paragraphs near its first mention. Use the template's float spacing for a consistent visible gap from the surrounding prose. In LaTeX, `\intextsep` controls the gap above and below an in-text float, `\textfloatsep` the gap between prose and a page-top or page-bottom float, and `\floatsep` the gap between stacked floats at a page edge. Keep these at the template settings unless the compiled layout or a formatting requirement calls for an adjustment. Set any shared adjustments in the preamble. [LaTeX float spacing](https://latexref.xyz/Floats.html#intextsep)

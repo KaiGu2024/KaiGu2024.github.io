@@ -48,6 +48,7 @@ A table is read, not glanced at: it exists to let the reader find an exact numbe
 - **Declutter.** booktabs rules only (`\toprule` / `\midrule` / `\bottomrule`), thin and light; **no vertical rules, ever**; group rows with indented stubs and trimmed `\cmidrule(lr)`, not lines; white space over shading.
 - **Keep uncertainty with its estimate.** In model columns, place parenthesized SEs directly below their coefficients by default. Keep any reported CI adjacent to its estimate and follow the journal's layout when specified. Put observation counts, specification indicators, and fit statistics in labeled rows below the estimates.
 - **Numbering.** In a report or manuscript, default to **Table 1, Table 2** in order of first mention, independent of figure numbering. Follow the document's template and venue requirements. A standalone table can use a short title alone.
+- **Type.** Use the document's body font for table headers, entries, and notes. In a 12 pt report, set these in 10 pt by default (`\footnotesize` in standard 12 pt LaTeX `article`). Follow the document's template and venue requirements.
 - **Caption and notes.** Put the short descriptive caption, including its table number, above the table. In LaTeX, let `\caption` assign the number, place `\label` after it, and refer to the table with `\ref`. Put any needed notes in one paragraph below the table. See [The Notes block](#the-notes-block).
 
 ---
@@ -170,12 +171,14 @@ If a check fails, repair the formatting from the source and repeat the affected 
 ### Step 5 — Emit (compile-ready snippet)
 
 ```latex
-% Requires booktabs and threeparttable. Keep only applicable note content.
+% Example for 12 pt article. Requires booktabs and threeparttable.
+% Keep only applicable note content.
 \begin{table}[ht]
 \centering
 \begin{threeparttable}
 \caption{<from user>}
 \label{tab:<from user>}
+{\footnotesize
 \begin{tabular}{lrr}
 \toprule
 Dependent variable & <Outcome 1> & <Outcome 2> \\
@@ -188,8 +191,9 @@ Observations & ... & ... \\
 $R^2$    & ... & ... \\
 \bottomrule
 \end{tabular}
+}
 \begin{tablenotes}[flushleft]
-\small
+\footnotesize
 \item \textit{Notes:} <scope, specification, definitions, source — in reading order, from source/user>. Standard errors clustered at the <level> are in parentheses. ${}^{*}\,p<0.1$, ${}^{**}\,p<0.05$, ${}^{***}\,p<0.01$.
 \end{tablenotes}
 \end{threeparttable}
