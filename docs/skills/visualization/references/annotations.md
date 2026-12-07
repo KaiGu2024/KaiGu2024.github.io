@@ -94,7 +94,7 @@ Apply the shared [concise-note guidance](../../tables/SKILL.md#concise-notes-wit
 
 ## Exhibit titles and LaTeX panels
 
-By default, place the numbered caption above the figure or above all panels in a combined figure. Place any needed notes underneath the plot area as one paragraph beginning with italic *Notes:*. Use the document template or venue's required format when specified. See the [single-panel LaTeX example](recipes.md#latex-figure).
+By default, place the numbered caption above the figure or above all panels in a combined figure. Set it at body-text size and bold only the label and number. Place any needed notes underneath as one single-spaced paragraph beginning with italic *Notes:* followed by regular text. Use the plot width or the text width, whichever makes the note easier to read. Follow the document template or venue's required format. See the [single-panel LaTeX example](recipes.md#latex-figure) and the [shared notes guidance](../../tables/SKILL.md#the-notes-block).
 
 Plan the wording with the figure specification, even though the title is typeset outside the image. Use a short descriptive title that identifies the quantity or analytical object and the comparison that matters. These are adaptable examples, not required formulas:
 
