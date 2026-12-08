@@ -2,19 +2,19 @@
 name: slide
 title: Slide Generation
 permalink: /skills/slide/
-description: Generate academic slide decks from a paper PDF or TeX source. Use `report` mode (default) for someone else's work in Reveal.js HTML, or `own` mode for the user's job talk, conference, or seminar presentation in LaTeX Beamer with compiled PDF and natural speaker notes on every slide. Extract a PDF with MinerU only when TeX source is unavailable.
+description: Generate academic slide decks from a paper PDF or TeX source. Use `report` mode (default) for someone else's work in Reveal.js HTML, or `own` mode for the user's job talk, conference, or seminar in LaTeX Beamer with projection and presenter PDFs. Presenter pages pair each slide with natural spoken notes. Extract a PDF with MinerU only when TeX source is unavailable.
 ---
 
 # Academic slide decks
 
-Generate slides only when explicitly requested. Select `report` when the user does not name a mode.
+Generate slides only when explicitly requested. Infer the mode from the purpose when the user does not name one, and default to `report` when the purpose is unclear.
 
 ## Route by mode
 
 | Mode | Use for | Primary deliverable | Required references |
 |---|---|---|---|
 | `report` (default) | Reading someone else's paper: reading group, class, or discussant presentation | `slide/<slug>.html` | Read `references/reading-other-papers.md`, `references/aesthetics.md`, and `references/speaker-notes.md`. Read `references/pdf-export.md` only when the user explicitly requests PDF. |
-| `own` | Presenting the user's own paper: job talk, conference, or seminar | `slide/<slug>.tex` and compiled `slide/<slug>.pdf` | Read `references/own-work.md` and `../paper-writing/references/main-text.md`. |
+| `own` | Presenting the user's own paper: job talk, conference, or seminar | `slide/<slug>.tex`, `slide/<slug>.pdf`, and `slide/<slug>_presenter.pdf` | Read `references/own-work.md` and `../paper-writing/references/main-text.md`. |
 
 Follow the selected mode reference as authoritative. Do not combine skeletons, notes conventions, asset handling, or output formats across modes unless the user explicitly requests a hybrid.
 
@@ -74,7 +74,7 @@ Do not add a footer to every slide by default. Include an annotation only when i
 
 ## Deliverables and inspection previews
 
-Keep the mode's default deliverables: HTML for `report`, TeX source and compiled PDF for `own`. Generate additional deck formats or a separate notes PDF only when requested. Do not export a companion PNG deck by default.
+Deliver HTML for `report`. In `own`, compile the projection and presenter PDFs together from the same TeX source and deliver all three. Generate additional formats only when requested.
 
 Save browser screenshots, rasterized PDF pages, and inspection contact sheets under project-root `exploratory/previews/slides/<slug>/`, creating the directory only when needed. Add `/exploratory/previews/` to the project's `.gitignore`. These disposable previews may remain for review, but must stay outside `slide/` and any delivery folder. Keep exploratory analysis scripts and useful working figures elsewhere.
 

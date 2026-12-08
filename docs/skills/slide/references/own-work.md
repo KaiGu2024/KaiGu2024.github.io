@@ -21,7 +21,7 @@ Use this as the single authoritative reference for an `own` deck. It governs bot
 
 ## Hard rules
 
-- Produce `slide/<slug>.tex` and compile `slide/<slug>.pdf`. Beamer/PDF is the default and primary format, even when the input is a PDF rather than TeX.
+- Produce `slide/<slug>.tex` and compile both `slide/<slug>.pdf` for projection and `slide/<slug>_presenter.pdf` with speaker notes. Build the pair from the same source revision, including backup slides in both. Use Beamer even when the input paper is a PDF.
 - Follow this narrative spine in order: **Opening → Motivation → Literature Positioning → Research Question + Preview of Findings → Context → Data & Research Design → Results → Conclusion**.
 - Give **Literature Positioning** exactly one slide, immediately before **Research Question + Preview of Findings**. Combine the question and preview on one slide when they fit comfortably; use two consecutive slides, question first, when the findings need more space or explanation.
 - Do not add Author Bios or Outline slides unless the user explicitly asks for them.
@@ -94,7 +94,7 @@ Prefer one clean chart, headline, document, or photograph over a montage. If no 
 
 ## Spoken notes
 
-Write notes as language the author could actually say aloud. Use complete sentences and short paragraphs, usually 60–120 words per frame as an initial drafting range; delivery time depends on pauses, figures, and the speaker. The title note may be shorter. Do not use labels such as “Hook,” “Claim,” “Caveat,” or “Transition,” and do not write telegraphic fragments.
+Write the words the presenter can say aloud in a conversational academic voice. Use short, complete sentences, natural contractions where they fit, and concrete cues such as “On the left, you can see…” when pointing to evidence. Keep planning labels and review comments in the preparation notes. Start with about 60–120 words per frame, and adjust for the slide’s role, pauses, and time budget. The title note may be shorter.
 
 Each paragraph is a speaking unit, with its visible gap cueing a brief pause and a look up at the audience. Mark selected words or short phrases with `\textbf{...}` to cue vocal stress. These are part of writing the note, not optional decoration: avoid a dense unbroken script, and do not rely on bold section labels to indicate emphasis. Follow [talk-delivery.md](talk-delivery.md) for pause length, emphasis selection, and conversational phrasing.
 
@@ -152,6 +152,7 @@ Create:
 slide/
 ├── <slug>.tex
 ├── <slug>.pdf
+├── <slug>_presenter.pdf
 └── assets/
     └── <slug>/
         ├── main-result.pdf
@@ -162,7 +163,7 @@ Keep paper-native vector figures as PDF when possible. Use PNG or JPEG for raste
 
 Do not export a companion PNG deck by default. Rasterized pages and contact sheets used only for inspection belong under project-root `exploratory/previews/slides/<slug>/`, outside `slide/` and excluded from version control through `/exploratory/previews/` in `.gitignore`. Keep required Beamer assets in `slide/assets/<slug>/`; they are not disposable previews.
 
-Reference assets as `assets/<slug>/<filename>` and compile with `latexmk -cd`, so paths resolve from the `slide/` directory.
+Reference assets as `assets/<slug>/<filename>` and compile from the `slide/` directory so both builds resolve the same paths.
 
 ## Beamer document
 
@@ -180,9 +181,6 @@ Start from this minimal system and adapt content, not the delivery format. Keep 
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{pgfpages}
-
-% Keep speaking units visibly separated when notes are rendered.
-\addtobeamertemplate{note page}{\setlength{\parskip}{0.6em}}{}
 
 \definecolor{DeckNavy}{HTML}{17324D}
 \definecolor{DeckBlue}{HTML}{2563EB}
@@ -235,9 +233,18 @@ Start from this minimal system and adapt content, not the delivery format. Keep 
 \newcommand{\source}[1]{%
   \vfill{\footnotesize\color{DeckMuted}\raggedright #1\par}}
 
-% Main PDF hides notes. Define \shownotes at compile time to create a notes PDF.
+% Define \shownotes at compile time for the presenter PDF.
 \ifdefined\shownotes
   \setbeameroption{show notes on second screen=right}
+  \setbeamertemplate{note page}{%
+    \vskip0.8em
+    \raggedright
+    \noindent\textbf{Slide \insertframenumber}\par
+    \medskip
+    \footnotesize
+    \setlength{\parskip}{0.6em}%
+    \noindent\insertnote\par
+  }
 \else
   \setbeameroption{hide notes}
 \fi
@@ -254,8 +261,8 @@ Start from this minimal system and adapt content, not the delivery format. Keep 
   \titlepage
   \note{Good morning, everyone. Thank you for being here.
 
-  I'm \textbf{Kai Gu} from \textbf{Bocconi University}. I'm very honored to
-  present this project, titled \textbf{<Project title>}.
+  I'm \textbf{Kai Gu} from \textbf{Bocconi University}. Today I'm presenting
+  \textbf{<Project title>}.
 
   This is joint work with \textbf{<Coauthor names>}.}
 \end{frame}
@@ -315,20 +322,16 @@ This example demonstrates the combined layout with an illustrative question and 
 
 ## Compilation
 
-Compile the main deliverable from the repository root:
+Build both PDFs together after each round of slide or notes edits. The projection PDF contains only the slides. The presenter PDF places the same slide on the left and its numbered script on the right, one pair per page. Use the project's Beamer build command if available, or run these pdfLaTeX commands from inside `slide/` with the actual slug. The presenter job name keeps its build files separate.
 
 ```bash
-latexmk -cd -pdf -interaction=nonstopmode -halt-on-error slide/<slug>.tex
+pdflatex -interaction=nonstopmode -halt-on-error "<slug>.tex"
+pdflatex -interaction=nonstopmode -halt-on-error "<slug>.tex"
+pdflatex -interaction=nonstopmode -halt-on-error "-jobname=<slug>_presenter" "\def\shownotes{1}\input{<slug>.tex}"
+pdflatex -interaction=nonstopmode -halt-on-error "-jobname=<slug>_presenter" "\def\shownotes{1}\input{<slug>.tex}"
 ```
 
-The main PDF must compile successfully before delivery. If the user also wants printable or presenter notes, compile a second PDF from inside `slide/` so `\shownotes` activates `pgfpages`:
-
-```bash
-pdflatex -interaction=nonstopmode -halt-on-error -jobname=<slug>-notes "\def\shownotes{1}\input{<slug>.tex}"
-pdflatex -interaction=nonstopmode -halt-on-error -jobname=<slug>-notes "\def\shownotes{1}\input{<slug>.tex}"
-```
-
-Do not replace a failed local compile with an unverified `.tex` handoff. Report a genuinely missing TeX dependency or asset explicitly.
+Check both builds before delivering the pair. Report a missing TeX dependency or asset if it prevents compilation.
 
 ## Verification
 
@@ -339,10 +342,10 @@ Do not replace a failed local compile with an unverified `.tex` handoff. Report 
    (rg -o '\\note\{' slide/<slug>.tex | Measure-Object).Count
    ```
 
-2. Search the log for `Overfull` boxes, missing files, undefined control sequences, and unresolved references. Fix them rather than shrinking an entire deck.
-3. Confirm the PDF page count matches the intended slide count. Overlays can silently create extra pages.
+2. Search both logs for `Overfull` boxes, missing files, undefined control sequences, and unresolved references. Resolve errors and reflow crowded content at a readable size.
+3. Confirm that both PDFs have the intended page count and identical slide order, including backups. Check that the projection pages contain only the slide and each presenter page pairs that slide with its own note and matching number. Overlays can silently create extra pages.
 4. Render representative pages—including the title, literature positioning, the question and findings preview in their chosen layout, densest data slide, every distinct results layout, and conclusion—to inspection images in project-root `exploratory/previews/slides/<slug>/` and inspect them. Check clipping, minimum type size, source visibility, table legibility, and figure labels. Confirm that positioning follows Motivation, its claims have supporting citations, and the question and preview follow on either one combined page or two consecutive pages, question first. Verify that the chosen layout accommodates the essential findings at readable size, without overlays or omitted uncertainty. On the title slide, verify bold Palatino, horizontal centering, two unbroken title lines when a subtitle exists, balanced spacing, and the centered author block.
 5. Apply the [adjacent-slide review](talk-delivery.md#continuity-between-slides) to every planned boundary, including any route that skips optional slides. Then read the notes from beginning to end without looking at the slides. They should sound like one coherent talk. Confirm that the title note contains the personal greeting, introduction, verified title, and coauthor credit where applicable, with the substantive hook starting on Motivation. Revise abrupt openings, repeated transitions, unexplained terms, unsupported numbers, and content-slide paragraphs that merely recite visible bullets. Check that the conclusion ends naturally and standalone backup notes do not assume sequential delivery.
-   Inspect a temporary notes rendering even when a separate notes PDF is not a requested deliverable; keep that inspection build under the ignored preview directory. Check that paragraph gaps survive compilation, bold words visibly differ from normal text, and the longest note fits at a comfortable reading size. Shorten or reflow an overflowing note rather than shrinking it into a dense block. In an aloud rehearsal, pause at paragraph gaps and stress the bold words to check that both feel natural.
+   Inspect the delivered presenter PDF, including the longest note. Check that paragraph gaps survive compilation, bold words visibly differ from normal text, and the full script fits at a readable size. Shorten or reflow an overflowing note. In an aloud rehearsal, pause at paragraph gaps and stress the bold words to check that both feel natural.
 6. Verify that the same headline magnitude appears verbatim in the preview, main result, conclusion, and corresponding notes.
 7. Check the block-level time budget, interruption allowance, backup-slide references, and route to the conclusion against `talk-delivery.md`. Distinguish estimated timing from an actual timed rehearsal.
