@@ -14,7 +14,7 @@ Generate slides only when explicitly requested. Infer the mode from the purpose 
 | Mode | Use for | Primary deliverable | Required references |
 |---|---|---|---|
 | `report` (default) | Reading someone else's paper: reading group, class, or discussant presentation | `slide/<slug>.html` | Read `references/reading-other-papers.md`, `references/aesthetics.md`, and `references/speaker-notes.md`. Read `references/pdf-export.md` only when the user explicitly requests PDF. |
-| `own` | Presenting the user's own paper: job talk, conference, or seminar | `slide/<slug>.tex`, `slide/<slug>.pdf`, and `slide/<slug>_presenter.pdf` | Read `references/own-work.md` and the manuscript guidance. |
+| `own` | Presenting the user's own paper: job talk, conference, or seminar | `slide/<slug>.tex`, `slide/<slug>.pdf`, and `slide/<slug>_presenter.pdf` | Read `references/own-work.md` and apply the project’s manuscript guidance. |
 
 Follow the selected mode reference as authoritative. Do not combine skeletons, notes conventions, asset handling, or output formats across modes unless the user explicitly requests a hybrid.
 

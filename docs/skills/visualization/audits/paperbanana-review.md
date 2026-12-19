@@ -16,6 +16,6 @@ The initial adaptation used sequential working passes. The user's subsequent pre
 
 Follow-up inspection found actual reference plotting code in the [PaperBananaBench plot dataset](https://huggingface.co/datasets/dwzhu/PaperBananaBench/viewer/plot/ref), in the `gt_code` field alongside images, data, and visual intent. This is reference code derived from ChartMimic, not necessarily the code for PaperBanana's generated illustrations. Our [gallery](../guidance/gallery.md) uses original examples to teach compatible design choices; its [validation record](gallery-validation.md) documents the exports inspected.
 
-Current procedure: [figure planning and revision](../guidance/figure-review.md). Related changes belong in conceptual-framework, slide, tables, and skill-creator; manuscript drafting already supplies the concise-note principle.
+Current procedure: [figure planning and revision](../guidance/figure-review.md).
 
 Workflow instruction review (2026-10-19): an independent agent checked role separation, shared handoffs, limited slots, fallback status and three routing cases (new event study, label-only edit, existing figure placed in a slide). No blocking contradiction was found; follow-up edits clarified delegation permissions, Planner ownership of evidence preparation and disclosed self-review when delegation is unavailable. Local links were checked. This review did not execute a full five-agent figure-generation run or compare figure quality with a baseline.

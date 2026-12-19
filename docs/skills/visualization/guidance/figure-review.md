@@ -45,7 +45,7 @@ For example, with a source that supports firm-clustered inference:
 
 > Purpose: show employment estimates across event time, including pre-event diagnostics. Evidence: the saved coefficient and interval table, its omitted period, and source inference settings. Encoding: event time on x; coefficients and supplied intervals on y; zero reference line. Y title: “Employment.” State the percentage-point scale, omitted period, interval coverage, and firm clustering in the TeX note. Declare placement with `figure_spec()`.
 
-The detailed preparation should produce concise publication text. Apply the [shared notes guidance](../../tables/SKILL.md#concise-notes-without-defensive-prose); do not turn verification records into caveats in the caption.
+The detailed preparation should produce concise publication text. Do not turn verification records into caveats in the caption.
 
 ## Use examples for the problem they solve
 
@@ -61,7 +61,7 @@ When retaining a reusable example, pair its render with the source script/data l
 
 The Critic performs these checks independently. Record findings as `element/location → observed defect → required repair`, with the evidence locator where relevant. Record each applicable check as pass, fail or unverified; overall acceptance requires all applicable checks to pass. An empty response or a missing check is not a pass.
 
-1. **Meaning:** compare with the source and brief using the artifact's own acceptance checklist: [plot standards, rule 13](../SKILL.md#1-standards) or the [diagram audit](../../conceptual-framework/references/visual-audit.md). Use structured data or diagram elements alongside visual inspection.
+1. **Meaning:** compare with the source and brief using the artifact's own acceptance checklist: [plot standards, rule 13](../SKILL.md#1-standards) for plots. For diagrams, check each construct, measure, and arrow against the source. Use structured data or diagram elements alongside visual inspection.
 2. **Readability:** apply the same checklist to the saved artifact at placement size, including its host document when produced.
 3. **Concision and style:** identify repetition, unnecessary decoration and departures from the destination's visual standards; recommend specific repairs that retain information required for interpretation. A shorter label must still identify the same quantity or relation.
 

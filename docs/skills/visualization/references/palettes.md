@@ -137,7 +137,7 @@ Never center the scale on the observed data midpoint when zero is the substantiv
 
 ## Conceptual diagrams and CVD checks
 
-For conceptual diagrams, use the [conceptual-framework visual specification](../../conceptual-framework/references/visual-spec.md). It owns the semantic shapes, pale fills, darker outlines and text colors. Do not substitute the statistical-series palette for construct/measurement meanings.
+For conceptual diagrams, distinguish constructs from measures with consistent shapes, pale fills, darker outlines and legible text. Do not substitute the statistical-series palette for construct/measurement meanings.
 
 Inspect the rendered output in grayscale and under protanopia, deuteranopia, and tritanopia, using [Color Oracle](https://colororacle.org/) or `colorspace` simulations. Convert the actual colors, including fills, outlines and labels; `scale_colour_grey()` replaces the palette and therefore does not test how the original survives grayscale. For multi-series plots, pair color with redundant shape for line-plus-point figures or redundant linetype for line-only figures.
 

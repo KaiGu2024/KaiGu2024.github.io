@@ -42,7 +42,7 @@ When in doubt, the test: would this slide look at home on a NeurIPS or Marketing
 
 **Register caveat — read-deck vs projection-deck.** Some "violations" are register choices, not mistakes. A deck built to be *read* close-up or printed as a handout (footnotes, dense two-column lists, ~13–20px type, serif book-voice — e.g. the MGMT430 *"Using AI without sounding like AI"* deck in `notes/slides/`) legitimately runs denser than this spec. Our slide brand targets *projection*: when a deck will be shown on a screen, hold "fewer, bigger words" and the §1 body tier; when it will be read, density and footnotes are fine. Decide which deck you're making before you size the type.
 
-For wording and sentence-level clarity, see manuscript drafting's academic-voice guidance. Replace empty emphasis with a specific claim while preserving useful qualifications and the speaker's individual voice.
+Replace empty emphasis with a specific claim while preserving useful qualifications and the speaker's individual voice.
 
 ---
 

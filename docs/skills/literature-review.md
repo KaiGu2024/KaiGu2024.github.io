@@ -18,12 +18,12 @@ invocation: auto
 
 ## Decomposing Claims Before Searching
 
-When the input is a set of claims to support — a draft paragraph, an introduction, or a `brainstorm` decomposition tree ([brainstorm.md](brainstorm.md)) — do **not** search the claim wholesale. A single sentence usually bundles a fact and an interpretation, and each needs a different kind of source. Split every claim into:
+When the input is a set of claims to support — a draft paragraph, an introduction, or a claim decomposition tree — do **not** search the claim wholesale. A single sentence usually bundles a fact and an interpretation, and each needs a different kind of source. Split every claim into:
 
 - **Factual statements** — empirical or descriptive assertions ("adoption rose 30% since 2019", "the median firm has 12 employees"). Each needs a citation that *establishes the fact*: a dataset paper, an empirical study, or an official statistic.
 - **Argumentative statements** — interpretive, causal, or theoretical positions ("X raises Y because Z", "this effect reflects status competition"). Each needs literature that *supports the mechanism or position*.
 
-Run one search per statement (each feeds Path A or Path B below), then attach the verified citations back to the parent claim so the draft can cite each statement precisely. The per-statement citations feed manuscript drafting.
+Run one search per statement (each feeds Path A or Path B below), then attach the verified citations back to the parent claim so the draft can cite each statement precisely.
 
 **Recency over foundational.** For every statement, prefer recent literature (within 5 years) over foundational high-impact papers. Cite **at most one** foundational/seminal paper per argument — the recent work carries the support; the single foundational paper anchors lineage only. Stacking multiple seminal papers on one argument is padding, not support.
 
@@ -279,7 +279,7 @@ This applies at every filtering stage: after venue triage, after relevance triag
 
 ## Report
 
-Output uses the Quick Template — three labeled lines, **Definition** / **Description** / **Takeaway**. (For multi-section writeups, see [report](report/SKILL.md).)
+Output uses the Quick Template — three labeled lines, **Definition** / **Description** / **Takeaway**. For longer reports, use the project’s reporting template.
 
 **Definition (measure):** N papers found; N retained after triage; N verified clean; hallucination rate (unverified / total).  
 **Analyses:** Path used (API / web-search); databases searched (OpenAlex, Crossref, Google Scholar); verification method applied.  

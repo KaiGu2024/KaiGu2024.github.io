@@ -63,7 +63,7 @@ Name the outcome and comparison dimension across the axes, category labels, and 
 
 Match the wording to the plotted estimand. Group-specific treatment effects, interaction coefficients relative to a reference group, and direct differences between group effects are different quantities. Name the reference and direction for a contrast; for example, `Difference in employment effects (percentage points)` with a note specifying older minus younger. For regressions without a causal interpretation, use `Coefficient for employment (percentage points)` or an appropriate association label rather than automatically calling coefficients effects. When rows compare specifications or predictors rather than subgroups, name that dimension accurately.
 
-Use `Effects on [outcome] by [dimension]` as a descriptive TeX-title default when the design supports effect language. `Heterogeneity` is optional. Neither unequal point estimates nor significance in one group alone supports a title asserting that effects differ. Report a suitable contrast or interaction test before making that claim; do not infer the test from separate confidence intervals. The manuscript drafting guidance owns the interpretation of exhibit titles.
+Use `Effects on [outcome] by [dimension]` as a descriptive TeX-title default when the design supports effect language. `Heterogeneity` is optional. Neither unequal point estimates nor significance in one group alone supports a title asserting that effects differ. Report a suitable contrast or interaction test before making that claim; do not infer the test from separate confidence intervals.
 
 ## Event-study axes
 
@@ -88,13 +88,13 @@ Use three complementary layers:
 
 Make the layers complement rather than repeat one another. Before acceptance, compare them with the code's aggregation and the surrounding prose; all must describe the same unit, population, and denominator.
 
-Apply the shared [concise-note guidance](../../tables/SKILL.md#concise-notes-without-defensive-prose): include what makes this display interpretable on its own, and qualify only where interpretation, credibility, or use changes. Keep internal checks and unresolved author questions outside the publication prose; avoid generic disclaimers and repeated caveats.
+Include what makes this display interpretable on its own, and qualify only where interpretation, credibility, or use changes. Keep internal checks and unresolved author questions outside the publication prose; avoid generic disclaimers and repeated caveats.
 
-**Disclose inference units separately.** The observation or plotted aggregation unit does not establish the clustering level. For uncertainty notes, follow the shared [inference-wording guidance](../../tables/SKILL.md#inference-wording-for-tables-and-figures): identify interval coverage, method, and actual clustering dimensions from the source. "Firm influence scores" does not replace "standard errors clustered at the firm level"; include score construction only when needed and verified.
+**Disclose inference units separately.** The observation or plotted aggregation unit does not establish the clustering level. For uncertainty notes, identify interval coverage, method, and actual clustering dimensions from the source. "Firm influence scores" does not replace "standard errors clustered at the firm level"; include score construction only when needed and verified.
 
 ## Exhibit titles and LaTeX panels
 
-By default, place the numbered caption above the figure or above all panels in a combined figure. Set it at body-text size and bold only the label and number. Place any needed notes underneath as one single-spaced paragraph beginning with italic *Notes:* followed by regular text. Use the plot width or the text width, whichever makes the note easier to read. Follow the document template or venue's required format. See the [single-panel LaTeX example](recipes.md#latex-figure) and the [shared notes guidance](../../tables/SKILL.md#the-notes-block).
+By default, place the numbered caption above the figure or above all panels in a combined figure. Set it at body-text size and bold only the label and number. Place any needed notes underneath as one single-spaced paragraph beginning with italic *Notes:* followed by regular text. Use the plot width or the text width, whichever makes the note easier to read. Follow the document template or venue's required format. See the [single-panel LaTeX example](recipes.md#latex-figure).
 
 Plan the wording with the figure specification, even though the title is typeset outside the image. Use a short descriptive title that identifies the quantity or analytical object and the comparison that matters. These are adaptable examples, not required formulas:
 
@@ -109,7 +109,7 @@ Plan the wording with the figure specification, even though the title is typeset
 | Method comparison or sensitivity | `Employment estimates across specifications` | Specifications, outcome scale, and benchmark; distinguish estimation methods from populations. |
 | Counterfactual | `Predicted sales under alternative pricing policies` | Policy scenarios and sales units; identify the baseline and model dependence in the note. |
 
-The focused exemplar audit records source observations and their limits. The templates above are editorial adaptations, including extensions beyond the audited types; they are not universal journal conventions.
+Check the target journal’s conventions before using these templates.
 
 For combined figures, give the shared `\caption{}` the common subject and let short, parallel panel subtitles identify what changes. For example, `Effects on employment by baseline characteristics` can have `(a) Age` and `(b) Education`; if outcomes vary instead, use outcome names as panel subtitles. Retain enough local axis wording to decode each panel. Do not repeat the entire shared title in every panel or use generic subtitles such as `Results` or `Change`.
 

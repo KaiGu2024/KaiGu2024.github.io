@@ -1,6 +1,6 @@
 # Writing notes for delivery
 
-Adapted from the repository's human-reading guide, `docs/skills/human-reading/presentation.md`. The practical guidance is included here so installed copies of the slide skill remain self-contained. Apply it as full spoken sentences in `own` mode and brief speaking cues in `report` mode; preserve each mode's slide order.
+Apply this guidance as full spoken sentences in `own` mode and brief speaking cues in `report` mode; preserve each mode's slide order.
 
 ## Paragraph breaks are pause cues
 

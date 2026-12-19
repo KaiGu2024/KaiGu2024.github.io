@@ -8,3 +8,16 @@ output/*.synctex.gz
 
 # Local learning-materials library — copyrighted PDFs, not for the public Pages repo
 materials/
+
+# Only publish skills listed on the Resources page. New skills stay local.
+/docs/skills/*
+!/docs/skills/agent-configuration/
+!/docs/skills/web-scraping.md
+!/docs/skills/literature-review.md
+!/docs/skills/big-data-processing.md
+!/docs/skills/llm-annotation.md
+!/docs/skills/visualization/
+!/docs/skills/slide/
+
+# Local drafts may contain unpublished skills.
+/notes/todo.md

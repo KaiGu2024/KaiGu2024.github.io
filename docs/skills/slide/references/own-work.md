@@ -1,6 +1,6 @@
 # Own-work mode — presenting your own paper
 
-Use this as the single authoritative reference for an `own` deck. It governs both the talk's narrative and its Beamer/PDF production. Also read manuscript drafting's shared drafting guidance and academic voice before writing speaker notes; adapt their argument and prose principles to a spoken presentation.
+Use this as the single authoritative reference for an `own` deck. It governs both the talk's narrative and its Beamer/PDF production. Before writing speaker notes, consult any local manuscript guidance and adapt its argument and prose principles to a spoken presentation.
 
 ## Contents
 
@@ -106,7 +106,7 @@ For content slides in the planned talk, write a connected explanation; the title
 2. Explain the evidence on the slide, directing attention to each substantive element and making its role clear. Anchor planned claims, examples, and material qualifications in the visible content.
 3. Make the reason for the next idea clear where a bridge is needed. Place the bridge at this slide's end or the next slide's opening, without repeating it in both places. The conclusion closes the argument; standalone backup notes answer the question that prompts them and need no bridge to adjacent backup slides.
 
-Follow the manuscript drafting discipline:
+Apply the same standards as for a manuscript.
 
 - Use active voice and first-person plural where natural, as in “We estimate” and “We compare.”
 - Give concrete numbers with units, a benchmark, and uncertainty. Repeat the headline magnitude verbatim in the findings preview, main result, and conclusion.

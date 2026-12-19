@@ -5,7 +5,7 @@ permalink: /skills/visualization/gallery/
 
 # Scientific figure gallery
 
-Six original teaching examples, with invented data and relationships. These are layout references, not empirical findings or user-approved designs. Each statistical figure has a runnable R script and a vector PDF; the conceptual example is editable SVG. The examples adapt useful ideas from the [PaperBanana review](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/visualization/audits/paperbanana-review.md) to our visual standards rather than copying its figures.
+Five teaching examples use invented data to demonstrate layout choices. Each figure has a runnable R script and a vector PDF. The examples adapt useful ideas from the [PaperBanana review](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/visualization/audits/paperbanana-review.md) to our visual standards rather than copying its figures.
 
 ## Run and adapt
 
@@ -65,22 +65,11 @@ Square cells and narrow white separators make a compact matrix. Each cell contai
 
 Example note: invented shares across three usage and spending ranks; the nine cells sum to 100%. They illustrate layout, not an actual quantile calculation. Use the joint-quantile recipe to construct bins from real data.
 
-## Conceptual diagram: separate argument and measurement
-
-[Editable SVG](../../conceptual-framework/examples/measurement-layout.svg)
-
-<img src="../../conceptual-framework/examples/measurement-layout.svg" alt="Illustrative conceptual diagram" style="max-width:100%;height:auto;" />
-
-The proposed relationship runs left to right; the measurements line up below their constructs. Consistent shapes and pale fills distinguish layers, while short connectors leave space for labels. The figure has four node IDs (`n1`–`n4`) and three relationship IDs: `r1` is the proposed `n1` → `n2` effect; `r2` and `r3` link each construct to its measure without arrowheads. This is the complete intended relationship list for checking the SVG.
-
-Use the conceptual-framework skill for source mapping and arrow meanings. This example uses fictional relationships and measures, not a reconstruction of a published paper.
-
 ## Where the rules live
 
 - [Visualization entrypoint](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/visualization/SKILL.md): plotting standards and final-size acceptance.
 - [Recipes](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/visualization/references/recipes.md): reusable code patterns beyond these complete examples.
 - [Annotations](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/visualization/references/annotations.md) and [palettes](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/visualization/references/palettes.md): detailed labeling and color choices.
 - [Figure review](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/visualization/guidance/figure-review.md): planning, reference selection, and revision order.
-- [Conceptual visual specification](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/conceptual-framework/references/visual-spec.md): diagram composition and implementation.
 
 This gallery explains concrete design choices. It does not add another set of global style rules.

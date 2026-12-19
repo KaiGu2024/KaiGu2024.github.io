@@ -14,8 +14,7 @@ If none, leave it out. A credible risk can justify prevention before a failure o
 
 - **Writing:** State supported findings directly. Explain consequential assumptions and
   uncertainty where readers need them; repeat a qualification only when the new claim
-  requires it. Address an objection when it exposes a real gap in the argument. See the
-  existing writing guidance.
+  requires it. Address an objection when it exposes a real gap in the argument.
 - **Coding:** Implement current requirements. Add validation at actual input boundaries
   and handle plausible failures; avoid speculative configuration, redundant checks in
   trusted internal paths, and fallbacks that conceal a broken assumption.

@@ -2,10 +2,10 @@
 
 ## Project Overview
 
-Personal academic website for Kai Gu (PhD student in Marketing, Bocconi University), hosted on GitHub Pages at `kaigu.github.io`. The repo has three concerns, in order of weight:
+Personal academic website for Kai Gu (PhD student in Marketing, Bocconi University), hosted on GitHub Pages at `kaigu2024.github.io`. The repo has three concerns, in order of weight:
 
 1. **The website itself** — `docs/` is the Jekyll publishing root. Bio, papers, CV, reading group, skill library, learning materials.
-2. **A published agent skill library** — `docs/skills/` doubles as on-site documentation and the user's own active skills. Skill updates automatically trigger explicit file-copy syncs to `~/.claude/skills/` and `~/.codex/skills/` and a Git push at task completion.
+2. **Agent skills** — Only the skills listed on the Resources page are public. Keep other skills on the local machine and Google Drive.
 3. **Reading-group Reveal.js decks** — `docs/reading_group/<session>/` produced via the `slide` skill, brand-aligned (blue-white academic), with embedded base64 figures and the press-N speaker-notes overlay.
 
 This is NOT a research replication package; the research-specific Data Provenance / Citation Policy / AI Disclosure sections are intentionally omitted.
@@ -84,34 +84,21 @@ Two visual brands live in this repo. They are *cousins* (both quiet, both reject
 - **Slide chrome uses cool surfaces and decoration.** Embedded research figures retain their semantic data colors; the slide specification owns warning/tip tokens.
 - **Site colors follow `tokens.css`.** Update this description when the tokens change; do not mirror site tokens into slide or figure palettes.
 - **No section dividers** in styling — spacing alone separates blocks.
-- **Research figures have their own color roles.** Follow `docs/skills/visualization/references/palettes.md` and its shared R definitions: deeper colors for small marks, muted default area fills, and fixed subject identities. Conceptual-diagram colors and shapes belong to `docs/skills/conceptual-framework/references/visual-spec.md`.
+- **Research figures have their own color roles.** Follow `docs/skills/visualization/references/palettes.md` and its shared R definitions: deeper colors for small marks, muted default area fills, and fixed subject identities.
 
 ---
 
 ## Skill library — `docs/skills/`
 
-The skill files in `docs/skills/` are simultaneously (a) documentation rendered by Jekyll on the site and (b) the user's active agent skills. They are kept in sync by explicit file copies, not symlinks. For skills installed in both Claude Code and Codex, sync the entrypoint and supporting references to both locations and verify matching content.
+**Publication.** Only skills linked under Agent Skills in `docs/resources/index.html` may go to GitHub. The allowlist in `.gitignore` covers the listed files and folders. Keep all other skills and their supporting files in this Google Drive workspace and local installations. Never force-add ignored files, publish a private inventory, or link public pages to local skills. Publish a new skill only on explicit request. Update the Resources listing and allowlist together, review every file in the folder, and check its permalink.
 
-**Automatic sync workflow.** After editing any skill entrypoint or supporting resource under `docs/skills/`, sync the updated skill to both Claude Code and Codex without waiting for a separate request:
+**Local sync.** For any edited skill, including a private one, copy the entrypoint and supporting resources to both `~/.claude/skills/<name>/` and `~/.codex/skills/<name>/`. Map a flat `<name>.md` to `SKILL.md` and preserve folder structure for folder skills. Use explicit file copies and verify content. Preserve unrelated files. For private edits, stop after local sync. For public edits, follow the revision workflow below.
 
-```bash
-# Single-file skill
-cp docs/skills/<name>.md ~/.claude/skills/<name>/SKILL.md
-
-# Report folder-skill with optional references
-cp docs/skills/report/SKILL.md ~/.claude/skills/report/SKILL.md
-cp docs/skills/report/references/*.md ~/.claude/skills/report/references/
-
-# Folder-skill (copy references only when present)
-cp docs/skills/<name>/SKILL.md ~/.claude/skills/<name>/SKILL.md
-cp docs/skills/<name>/references/*.md ~/.claude/skills/<name>/references/
-```
-
-The same layout applies under `~/.codex/skills/`. Copy the entrypoint and supporting resources (including references, guidance, assets, and scripts when present) as explicit files without deleting destination directories or unrelated resources. Verify matching content in both installed copies. At task completion, automatically commit and push the skill changes to the established remote branch using the revision-history workflow below; sync and push are part of completing a skill update, not optional follow-up offers. Honor explicit instructions to defer syncing, committing, or pushing. Never assume the user has Jekyll preview running; they read changes on the actual site after push.
+**Public resources.** The slide skill owns deck production. The visualization skill's `guidance/figure-review.md` owns the shared five-agent workflow for new figures and substantial redesigns, including diagrams and slide figures. The agent configuration skill covers project guidance and research repository structure.
 
 **Project guidance upkeep.** When completed work establishes a durable decision or principle, update the relevant guidance here or in its linked documentation. Replace superseded instructions and consolidate overlapping rules; keep exploratory ideas in `notes/` until established. Keep this file concise and current, with detailed rationale in the relevant project notes.
 
-**Revision history.** After each substantial, coherent revision, use the [version-control skill](docs/skills/version-control.md) to check and commit the task's changes locally before starting the next revision. Use descriptive commit messages and preserve unrelated work. At task completion, commit remaining task changes and push the task's commits to the established remote branch, even if earlier checkpoints left the working tree clean. Honor explicit instructions to defer commits or pushes.
+**Revision history.** After each substantial, coherent revision, use the locally installed version-control skill to check and commit only changes intended for publication before starting the next revision. Use descriptive commit messages and preserve unrelated work. At task completion, commit remaining public task changes and push the task's commits to the established remote branch, even if earlier checkpoints left the working tree clean. Honor explicit instructions to defer commits or pushes.
 
 ---
 
@@ -144,7 +131,7 @@ Each session lives in its own directory; the index at `docs/reading_group/index.
 - `output/` LaTeX intermediates (`.aux`, `.log`, `.synctex.gz`) — only `output/cv.pdf` matters and it is copied into `docs/assets/`
 - `notes/` working PDFs, TeX scratch, screenshots — not published
 
-If any of the above show up in `git status`, do not stage them. `git add -A` and `git add .` are forbidden because they sweep these in.
+Keep unlisted skills out of every commit. If any of the above show up in `git status`, do not stage them. `git add -A` and `git add .` are forbidden because they sweep these in.
 
 ---
 
