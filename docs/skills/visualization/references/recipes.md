@@ -301,9 +301,9 @@ If thinned markers still crowd, omit them and distinguish series by color plus l
 
 ## Coefficient / event-study plot
 
-**Default: fine dots and individual confidence intervals.** This is a house-style starting point; connecting estimates at discrete event times is also valid. Use consistent design criteria across related outcomes and specifications. Horizontal coefficient plots use the same mark hierarchy, with intervals along x.
+**Choose the display by the comparison.** For sales levels across stores, draw bars. For variation in store sales within regions, use box plots. For a comparison of estimated policy effects across regions, draw a forest plot with one point and confidence interval per region.
 
-For horizontal forests, follow the [coefficient and heterogeneity wording](annotations.md#coefficient-and-heterogeneity-plots): identify the outcome, effect scale, and row-comparison dimension. Do not copy the event-study axis convention indiscriminately into other coefficient plots.
+In a horizontal forest plot, each interval spans the lower and upper bounds for one estimate. Leave the rows unconnected. Follow the [coefficient and heterogeneity wording](annotations.md#coefficient-and-heterogeneity-plots) for the outcome, effect scale and row labels.
 
 Follow [event-study axis wording and normalization](annotations.md#event-study-axes). The example assumes monthly event time, first treatment at 0, employment effects and interval endpoints already expressed in percentage points, and a single omitted month −1. `es` contains only estimated periods. Substitute the source's actual event, scale, and base-period scheme; do not relabel raw coefficients without converting them.
 
@@ -330,11 +330,11 @@ ggplot(es, aes(x = period, y = coef)) +
 
 **Preserve the inference.** Include zero and every interval endpoint. A normalized reference marker has no estimated interval; do not create one or assume every design uses month −1. Put the actual reference scheme, confidence level, coverage and clustering in the note. Multiple series need consistent color/shape identities and, if needed, modest horizontal offsets that preserve period identity or separate panels.
 
-**Connecting lines are optional.** They can help make an abrupt change, a turning point, or the separation between overlapping paths easier to read. Judge the saved figure at placement size: choose line weight to suit point spacing, series density and visual emphasis, while keeping estimates and intervals legible. Neither thin nor heavy lines are universally required. If adding connectors, apply them consistently within each comparable path rather than only to selected large jumps. Break them across missing periods or incomparable bins; join estimates without fitting a smoother.
+**Show separate estimates by default.** Connect consecutive event periods when the trajectory is the point of the figure. Use a consistent line within each series, break it at missing or omitted periods, and keep the estimates and intervals easy to see.
 
-**Uncertainty is a separate choice.** A connecting line can accompany individual intervals; it does not require a ribbon. A ribbon may be used when it makes uncertainty easier to read, with its interpretation stated in the note. For discrete estimates, shading between periods is a visual connection, not additional estimates. Preserve the supplied interval endpoints and coverage: shading does not turn pointwise intervals into a simultaneous band.
+**Keep the uncertainty visible.** Use individual intervals for discrete estimates. For a connected trajectory, a ribbon can show the supplied bounds across consecutive periods. State the coverage in the note and preserve gaps in the series.
 
-These choices follow the distinction between individual values and connected paths in [Wilke's time-series guidance](https://clauswilke.com/dataviz/time-series.html). Both event-study styles are supported by the [fect plotting documentation](https://yiqingxu.org/packages/fect/11-plots.html). Our dot default and mark weights express the user's preferred style, not a universal ranking of the two displays.
+See [Wilke on time series](https://clauswilke.com/dataviz/time-series.html) and the [fect plotting documentation](https://yiqingxu.org/packages/fect/11-plots.html) for examples of individual values and connected paths.
 
 Export at the intended placement width using `figure_spec()`; 7.2 inches is an example, not a required canvas. Do not shrink a larger PDF into a narrow column to make its marks look finer. Keep the 10% width tolerance and inspect the placed result.
 
@@ -487,6 +487,8 @@ p <- ggplot(plot_data, aes(x, y)) +
 The focal triangle preserves its distinction from gray comparison points in grayscale. If context and comparison also need to be distinguished individually, assign them different shapes too. Add a fitted line or interval only from the prepared analysis; style the overall summary with `emphasis$summary`. Inspect density, label selection, group identification, and contrast at final placement. Keep horizontal labels by default; facet when required individual identities cannot fit.
 
 ## Distribution comparisons (ridge plot)
+
+Start with box plots to compare medians and spread. Use ridges when the shape of each distribution matters, such as a second peak that appears in only one group.
 
 ```r
 library(ggridges)

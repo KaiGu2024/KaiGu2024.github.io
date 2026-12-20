@@ -2,9 +2,19 @@
 name: visualization
 title: Visualization
 permalink: /skills/visualization/
-description: Use when producing publication-ready R + ggplot2 figures for papers or slides. Applies perceptual chart selection; brand, subject-identity, magnitude, and CVD-safe palettes; Lora/Newsreader typography; direct labeling; uncertainty; one standalone panel per script; conditional LaTeX multi-panel assembly; PDF-only export; and a blocking inspection at intended placement size. Enforces sorted categories, plot-differences-not-raw, explicit units and aggregation, no gridlines, no explanatory titles or captions inside the image, and no clipping or overlap. For regression tables, use the tables skill.
+description: Use for publication-ready R + ggplot2 figures in papers and slides. Design each figure around one clear takeaway. Prefer familiar charts and check what a reader sees in five seconds at the intended size. Covers chart selection, accessible palettes, Lora and Newsreader typography, direct labels, units, uncertainty, one script per panel, LaTeX assembly and vector PDF export. For regression tables, use the tables skill.
 invocation: auto
 ---
+
+## One figure, one message
+
+Write the takeaway in one sentence before choosing a chart. For a diagnostic, write the one question readers should be able to answer. Use that sentence to decide what belongs in the figure.
+
+1. **Make the main pattern easy to see.** Start with a familiar [chart](#chart-type). Use position, ordering and spacing to bring the comparison into view. Give supporting context less visual weight.
+2. **Give each element a job.** Keep the observations, uncertainty and context readers need to judge the pattern, including exceptions. Remove redundant labels and layers. Give a separate finding its own figure or move it to the appendix.
+3. **Check the first impression.** Show the figure at its intended size for five seconds. A reader should be able to describe the main pattern or identify the diagnostic question. If another detail draws attention first, simplify and test again.
+
+For example, to show how delivery times vary by shipping service, place the [box plots](guidance/gallery.md#box-plots) on a shared scale. Give order volumes a separate chart.
 
 ## Plan before rendering
 
@@ -58,7 +68,7 @@ For a new figure or substantial redesign, use the separate Retriever, Planner, S
 
     For coefficient and heterogeneity plots, name the outcome and comparison dimension; avoid bare `Change`. Follow the [coefficient-label guidance](references/annotations.md#coefficient-and-heterogeneity-plots), preserving the outcome-only event-study axes above. Use the [exhibit-title and TeX-panel guidance](references/annotations.md#exhibit-titles-and-latex-panels) to divide wording across the shared title, panel subtitles, axes, and note, and the [standalone-panel and LaTeX assembly rules](#7-output) for multi-panel figures.
 
-11. **Show uncertainty for inferential estimates.** For event studies, default to dots with individual intervals. Connecting lines are optional; choose their weight for readability at final placement. Select the uncertainty display separately from whether estimates are connected, preserving its statistical coverage. See the [estimate recipe](references/recipes.md#coefficient--event-study-plot). Descriptive counts and shares of the observed sample need no automatic confidence intervals; disclose the sample and denominator.
+11. **Show uncertainty for inferential estimates.** For event studies, use separate dots with individual intervals. Add a line when the trajectory across consecutive periods is the focus. Preserve interval endpoints and coverage. See the [estimate recipe](references/recipes.md#coefficient--event-study-plot). For descriptive counts and shares of the observed sample, disclose the sample and denominator.
 
     **Describe inference in the TeX note.** State what intervals or bands represent, their confidence level and pointwise or simultaneous coverage, the method, and clustering where used. For example, when supported: "Error bars show 95% pointwise confidence intervals; standard errors are clustered by firm." Keep observation units separate from clustering units, and retain bootstrap details when applicable. Influence-score mechanics usually belong in methods.
 
@@ -68,7 +78,7 @@ For a new figure or substantial redesign, use the separate Retriever, Planner, S
 
     1. **Declare geometry before constructing the plot.** Set export width, export height, and intended placement width first with `figure_spec()`. Use the same physical unit for export and placement. Export width and placement width may differ by no more than 10%; do not export large and substantially shrink in LaTeX. Choose dimensions for the actual manuscript column or slide layout. For horizontal category plots, derive height from category count and row annotations, aiming for comparable physical row spacing across related panels. Different category counts may need different panel heights; align their quantitative axes in assembly. See the [category geometry recipe](references/recipes.md#sorting-categorical-axes).
     2. **Save the PDF only.** Use `save_figure()` to write the publication PDF with a white background. Do not export a companion PNG.
-    3. **Open the saved artifact itself.** Inspect the saved PDF with a PDF-viewing or rendering tool, never only the RStudio plot pane. Save any required raster inspection renders in the project's `exploratory/previews/` directory, outside the delivery folder and excluded from version control. View the figure at the declared placement width. For TeX output, rebuild the report and inspect the placed figure in the report PDF too.
+    3. **Check the saved PDF at placement size.** Start the independent review with the [five-second test](guidance/figure-review.md#review-in-order). Acceptance requires a clear first impression. Save any raster inspection renders in the project's `exploratory/previews/` directory, outside the delivery folder and excluded from version control. For TeX output, rebuild the report and inspect the placed figure in the report PDF too.
     4. **Audit unit consistency.** Verify that the code's aggregation level, axis label, LaTeX caption or panel subtitle, surrounding prose, and figure note describe the same observation unit, population, and denominator. Never alternate casually among units such as languages, repositories, models, and foundation models.
        Separately verify that the note's inference method, clustering dimensions, and interval coverage match the source. The clustering unit may differ from the observation unit; name it explicitly rather than substituting influence-score terminology.
     5. **Verify content and balance after styling, then reject failures.** Compare the plotted data and mappings with the prepared source: values, signs, series identities, transformations, intervals, population, denominator, and reference period must remain correct. Check for dropped or duplicated observations/series and clipped uncertainty. Read plotted values from the data or plot object, not by estimating pixels. Check categorical labels against rule 7. Reject cropped, touching, overlapping, or truncated text and incomplete guides. Inspect the balance between category labels, data, and annotations: reject avoidable gutters or excessive height that materially compress the data display, even when nothing overlaps. Compare with an approved reference figure when available.
@@ -92,7 +102,7 @@ For a new figure or substantial redesign, use the separate Retriever, Planner, S
 7. Color hue
 8. Volume / 3D
 
-Default to bars or dot plots for quantitative comparison. Never pie, donut, 3D. Use area only when the message is "rough magnitude," not precise comparison.
+Use bars on a common baseline for category magnitudes. Use aligned positions for precise comparisons. Reserve area for rough magnitude. Exclude pie, donut and 3D charts.
 
 ### Channels for unordered categories (best → worst)
 
@@ -106,7 +116,7 @@ Color and luminance pop pre-attentively; shape, angle, size do not. **Hard rule:
 
 ### Gestalt — connection and proximity dominate color similarity
 
-Items linked by a line read as a group even if differently colored. Use deliberately (group structure via spacing/lines); avoid accidentally (don't let layout suggest groupings the data doesn't support).
+A line makes readers see a relationship. Connect observations along a meaningful sequence such as time, or join two measurements of the same unit when the pair is the focus. Leave independent observations and unordered categories unconnected, even after sorting. An interval around a single estimate shows its uncertainty.
 
 ### Layer-and-highlight pattern
 
@@ -118,19 +128,25 @@ For "this country/firm/domain vs. all others", use the [emphasis hierarchy](refe
 
 ### Chart type
 
-| Relationship | Chart |
+Choose the simplest familiar chart that lets readers answer the question directly. Use a more specialized form when it reveals a feature the simpler chart obscures.
+
+| What should readers see? | Start with |
 |---|---|
-| Distribution (one var) | Histogram, density, violin |
-| Distribution (compare groups) | Ridge, overlaid density |
-| Two continuous vars | Scatter, hexbin (large N) |
+| Relationship between two continuous variables | Scatterplot. Use hexagonal bins when points overlap heavily. |
+| Magnitudes by category | Bar chart, sorted by value for unordered groups |
+| Distribution of one variable | Histogram |
+| Medians and spread across groups | Box plots on a common scale. Show individual observations for small samples. |
+| Change over time | Line chart |
+| Composition of a whole | Stacked bars. Use a common baseline to compare one component across groups. |
+| Difference between groups | Plot the gap directly, using bars for descriptive gaps |
+| Several effect estimates and their uncertainty | Forest plot with one point and interval per estimate on a common scale |
+| Effects over event time | Fine dots with individual intervals and quiet zero and event references |
 | Joint distribution / concentration across two ranked variables | [Joint quantile grid](references/recipes.md#joint-quantile-grid): 3×3, 5×5, 10×10, or another supported resolution |
-| Category vs. continuous | Bar/dot (mean ± CI), strip + box |
-| Descriptive time series | Line; add uncertainty only when applicable |
-| DiD / event study | Fine dots + individual intervals; quiet zero and event references |
 | Time series + fitted models | Black raw line + linetype-distinguished fits + grey CI |
 | Correlation matrix | Heatmap |
-| Causal estimate | Coefficient plot (dot + CI) |
 | Geographic | Choropleth |
+
+**Use a forest plot when readers need to compare estimates and their uncertainty.** Name the estimates being compared in the brief. Report a single effect and its interval in the text or a table. When the question concerns levels, distributions or trends, use the corresponding chart above and add uncertainty where inference requires it.
 
 **Two comparison axes.** When a continuous outcome is summarized across two variables with a manageable number of categories or meaningful bins, put the comparison variables on x and y to make patterns across their combinations easy to scan. For example, put shared market-size bins on x and technology in labeled rows. Use a labeled fill scale for an overview or direct values for lookup. Keep bin definitions and group order consistent across comparable panels. When precise differences or uncertainty are central, use aligned small multiples with a common outcome scale and show applicable intervals.
 

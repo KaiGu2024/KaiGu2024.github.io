@@ -12,15 +12,15 @@ The coordinator locates the authoritative inputs and supplies enough source cont
 
 | Agent | Inputs | Required handoff |
 |---|---|---|
-| **Retriever** | User request, source overview, destination, local gallery and available project examples with their generating code | A short selection of inspected references, each with render/code locators, matching structural feature, useful design choice and verified implementation settings when available; record when none is suitable |
-| **Planner** | Original evidence, request and retrieved examples | The shared figure specification: purpose, source mapping, required content, encoding, layout, placement and caption/note allocation |
+| **Retriever** | User request, source overview, destination, gallery and project examples with their code | Start with the simplest familiar chart for the reader's question. Return matching renders and code, useful choices and verified settings. Record any gap in the examples. |
+| **Planner** | Original evidence, request and retrieved examples | Write one takeaway or diagnostic question. Specify the evidence, essential content, chart choice, layout, placement and caption or note. |
 | **Stylist** | Specification, selected reference renders, retrieved implementation settings and applicable visual standards | Concrete choices for typography, palette roles, spacing, grouping and label placement; preserve required content and flag any proposed semantic change for the Planner |
 | **Visualizer** | Specification and style decisions, original evidence, renderer-specific rules | Editable source or runnable code, rendered artifacts, exact commands, content checks and paths identifying the candidate revision |
-| **Critic** | Original evidence, user request, specification, current source/code, actual saved renders and applicable acceptance checklist | An independent pass/fail/unverified review with located defects and actionable repairs, tied to the exact candidate reviewed |
+| **Critic** | First the saved figure and placement size, then the evidence, request, specification, code and checklist | Record a first impression, then review the exact candidate and report pass, fail or unverified with specific repairs. |
 
 Run dependent stages in this order. Limited concurrency means queueing role agents, not merging their responsibilities. Preserve handoffs in the shared working note so an agent can finish and release a slot before the next starts. Parallelize only independent figures or work that does not depend on an unfinished handoff. The coordinator owns the shared specification; agents return amendments, and only the Visualizer edits candidate figure files. This avoids competing writes.
 
-Start the Critic in a separate context from the agents that created the candidate, without inheriting their deliberation where the tool allows it. Supply source evidence and artifact paths directly; the Critic must open the saved render and check the evidence, not accept the creator's description or claimed pass. It reports defects without editing the candidate. It may inspect the specification and verification results, but those are not substitutes for the original evidence.
+Start the Critic in a fresh context. Send only the saved figure and its intended size for the [five-second test](#review-in-order). Once the Critic records a first impression, send the brief, original evidence, request, source code and host document for the detailed checks. The Critic reports defects and leaves edits to the Visualizer.
 
 Keep the five roles distinct even when the same model powers them. Do not demand five simultaneous slots or different model providers. If delegation is unavailable or prohibited by higher-priority instructions, execute the roles as explicit sequential passes and mark the review as **self-review; independent review unavailable** in the working record and delivery status. Apply the same content and layout checks; passing them permits delivery with that status, not a claim of independent Critic acceptance or a completed multi-agent workflow. Temporary slot pressure alone is not a reason to use the fallback.
 
@@ -28,24 +28,24 @@ Keep the five roles distinct even when the same model powers them. Do not demand
 
 Use a structured section in the working note, or a small YAML/JSON file when useful. Carry these fields between stages:
 
-- `figure_id`, `revision`, `purpose`, and `artifact_type`.
+- `figure_id`, `revision`, `purpose` (one takeaway or diagnostic question), and `artifact_type`.
 - `evidence`: source paths/versions and locators; prepared data for plots or the node/relationship evidence map for diagrams.
 - `required_content`: quantities, units, intervals, reference periods, series identities, or node/edge IDs and meanings that styling must preserve.
 - `encoding`, `layout`, `placement`, `style`, and `references`.
 - `outputs`: source/code, rendered artifacts and host-document paths when applicable; identify the candidate with a revision-specific path or content hash.
-- `review`: reviewer identity, reviewed revision, checks performed, pass/fail/unverified status and unresolved findings.
+- `review`: reviewer identity, reviewed revision, first impression, checks performed, pass/fail/unverified status and unresolved findings.
 
 Populate fields as the relevant role completes its work. Do not duplicate data tables or the owning skill's rules in the specification. The coordinator resolves routine design decisions; evidence conflicts go back to the Planner. Ask the user only when information that cannot be recovered from the supplied material changes the figure's meaning or intended use.
 
 ## Write a compact brief
 
-The Planner's specification should explain the question, comparison or relationship the reader should understand in a few lines. A diagnostic can pose a question without asserting a result. Keep the caption/note allocation explicit so working details do not leak into the artwork.
+Write the purpose in one sentence. Identify the visual feature that makes it apparent. Keep the evidence needed to judge it, including exceptions and uncertainty. Move other findings to separate exhibits. For a specialized chart, say what readers can see more clearly with it. For each connecting line, name the sequence or pair it represents.
 
-For example, with a source that supports firm-clustered inference:
+For an event study with firm-clustered inference, the brief might read as follows.
 
-> Purpose: show employment estimates across event time, including pre-event diagnostics. Evidence: the saved coefficient and interval table, its omitted period, and source inference settings. Encoding: event time on x; coefficients and supplied intervals on y; zero reference line. Y title: “Employment.” State the percentage-point scale, omitted period, interval coverage, and firm clustering in the TeX note. Declare placement with `figure_spec()`.
+> When does employment begin to change around adoption? Plot each monthly estimate and its interval against a common zero line, including pre-adoption months. Use “Employment” on the y-axis. Take the estimates, reference month and inference settings from the saved model output. Give the percentage-point scale, reference month, coverage and firm clustering in the TeX note. Declare placement with `figure_spec()`.
 
-The detailed preparation should produce concise publication text. Do not turn verification records into caveats in the caption.
+Keep verification records in the working note.
 
 ## Use examples for the problem they solve
 
@@ -59,13 +59,14 @@ When retaining a reusable example, pair its render with the source script/data l
 
 ## Review in order
 
-The Critic performs these checks independently. Record findings as `element/location → observed defect → required repair`, with the evidence locator where relevant. Record each applicable check as pass, fail or unverified; overall acceptance requires all applicable checks to pass. An empty response or a missing check is not a pass.
+The Critic records each check as pass, fail or unverified. Acceptance requires a pass on every applicable check. For each defect, identify its location, the evidence and the repair.
 
-1. **Meaning:** compare with the source and brief using the artifact's own acceptance checklist: [plot standards, rule 13](../SKILL.md#1-standards) for plots. For diagrams, check each construct, measure, and arrow against the source. Use structured data or diagram elements alongside visual inspection.
-2. **Readability:** apply the same checklist to the saved artifact at placement size, including its host document when produced.
-3. **Concision and style:** identify repetition, unnecessary decoration and departures from the destination's visual standards; recommend specific repairs that retain information required for interpretation. A shorter label must still identify the same quantity or relation.
+1. **Five-second test.** Look at the figure at placement size for five seconds and write one sentence about what stands out. Then compare that sentence with the brief. Pass when it captures the main pattern, relationship or diagnostic question. Fail when a secondary feature dominates or the reader has to search for the point. Simplify the composition and repeat the test with a fresh reader. In self-review, record the first impression as a self-check.
+2. **Meaning.** Compare the source and brief with the [plot standards, rule 13](../SKILL.md#1-standards). Check that the chart serves the question and that each connector represents a sequence or pair. For diagrams, verify each construct, measure and arrow against the source.
+3. **Readability.** Apply the checklist at placement size, including the host document when produced.
+4. **Concision and style.** Identify competing messages, redundant layers and deviations from the destination's visual standards. Recommend specific repairs that preserve the evidence and its interpretation.
 
-Correctness and readability are acceptance requirements. A more attractive candidate cannot compensate for an incorrect value, missing relationship, or unreadable label. If comparing candidates, use the same evidence and placement size; either or both can fail.
+Compare candidates using the same evidence and placement size.
 
 ## Repair a specific defect
 
