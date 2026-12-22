@@ -1,0 +1,111 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,mathtools}
+\usepackage{mathpazo}
+\usefonttheme{professionalfonts}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{pgfpages}
+
+\definecolor{DeckNavy}{RGB}{23,50,77}
+\definecolor{DeckBlue}{RGB}{37,99,235}
+\definecolor{DeckMuted}{RGB}{100,116,139}
+\definecolor{DeckPale}{RGB}{239,246,255}
+
+\setbeamercolor{normal text}{fg=DeckNavy,bg=white}
+\setbeamercolor{frametitle}{fg=DeckNavy,bg=white}
+\setbeamercolor{structure}{fg=DeckBlue}
+\setbeamercolor{alerted text}{fg=DeckBlue}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamercolor{section label}{fg=DeckMuted,bg=white}
+\setbeamerfont{section label}{size=\footnotesize,series=\mdseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\textwidth,sep=0pt]{frametitle}
+    \vskip0.6em
+    \ifnum\value{section}>0
+      {\usebeamerfont{section label}\usebeamercolor[fg]{section label}%
+       \insertsectionhead\par}%
+      \vskip0.3em
+    \fi
+    {\usebeamerfont{frametitle}\insertframetitle\par}%
+    \ifx\insertframesubtitle\empty\else
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+       \insertframesubtitle\par}%
+    \fi
+    \vskip0.3em
+  \end{beamercolorbox}}
+\setbeamerfont{title}{family=\rmfamily,series=\bfseries,size=\LARGE}
+\setbeamerfont{subtitle}{family=\rmfamily,series=\bfseries,size=\Large}
+\setbeamerfont{author}{family=\rmfamily,size=\large}
+\setbeamerfont{institute}{family=\rmfamily,size=\normalsize}
+\setbeamerfont{date}{size=\small}
+\newcommand{\keymessage}{}
+\setbeamertemplate{title page}{%
+  \centering
+  {\usebeamerfont{title}\mbox{\inserttitle}\par}
+  \ifx\insertsubtitle\empty\else
+    \vspace{0.35em}
+    {\usebeamerfont{subtitle}\mbox{\insertsubtitle}\par}
+  \fi
+  \vspace{1.4em}
+  {\usebeamerfont{author}\insertauthor\par}
+  \vspace{0.4em}
+  {\usebeamerfont{institute}\insertinstitute\par}
+  \vspace{0.8em}
+  {\usebeamerfont{date}\color{DeckMuted}\insertdate\par}
+  \ifx\keymessage\empty\else
+    \vspace{1em}
+    {\small\color{DeckNavy}\keymessage\par}
+  \fi}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{DeckBlue}\small$\blacksquare$}
+\setbeamertemplate{footline}{}
+
+\newcommand{\source}[1]{%
+  \vfill{\footnotesize\color{DeckMuted}\raggedright #1\par}}
+
+% Define \shownotes at compile time for the presenter PDF.
+\ifdefined\shownotes
+  \setbeameroption{show notes on second screen=right}
+  \setbeamertemplate{note page}{%
+    \vskip1em
+    \color{DeckNavy}
+    \raggedright
+    \noindent{\small\color{DeckMuted}Slide \insertframenumber}\par
+    \vskip1.5em
+    \small
+    \setlength{\parskip}{0.6em}%
+    \noindent\insertnote\par
+  }
+\else
+  \setbeameroption{hide notes}
+\fi
+
+\title{Project title}
+\subtitle{Research subtitle}
+\author{Author names}
+\institute{Affiliation}
+\date{Month and year}
+% Optional one-sentence takeaway below the date
+% \renewcommand{\keymessage}{One short sentence.}
+
+\begin{document}
+\begin{frame}[plain,c]
+  \titlepage
+  \note{Introduce the project and credit its authors.}
+\end{frame}
+
+\section{Motivation}
+\begin{frame}{A stylized fact}
+  Evidence and its implication.
+  \note{Explain the \textbf{pattern} in concrete terms.
+
+  Show why the question matters.}
+\end{frame}
+
+% Continue with one explicit frame and one note per page.
+\end{document}

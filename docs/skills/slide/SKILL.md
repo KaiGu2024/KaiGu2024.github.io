@@ -2,104 +2,46 @@
 name: slide
 title: Slide Generation
 permalink: /skills/slide/
-description: Generate academic slide decks from a paper PDF or TeX source. Use `report` mode (default) for someone else's work in Reveal.js HTML, or `own` mode for the user's job talk, conference, or seminar in LaTeX Beamer with projection and presenter PDFs. Presenter pages pair each slide with natural spoken notes. Extract a PDF with MinerU only when TeX source is unavailable.
+description: Prepare a full academic presentation for a conference, job talk, seminar, reading group, class or discussion of another paper. Build a Beamer deck with a literature review, connected findings, speaker notes and matching projection and presenter PDFs.
 ---
 
-# Academic slide decks
+# Academic presentations
 
-Generate slides only when explicitly requested. Infer the mode from the purpose when the user does not name one, and default to `report` when the purpose is unclear.
+Use the occasion and audience to set the depth. Work in a dedicated deck directory, by default `slide/<slug>/`. For a live talk, allow enough slides to explain the research, position its contribution and walk through the evidence. Use the same structure and deliverables for the presenter's own research and for a paper by others.
 
-## Route by mode
+## Prepare the argument
 
-| Mode | Use for | Primary deliverable | Required references |
-|---|---|---|---|
-| `report` (default) | Reading someone else's paper: reading group, class, or discussant presentation | `slide/<slug>.html` | Read `references/reading-other-papers.md`, `references/aesthetics.md`, and `references/speaker-notes.md`. Read `references/pdf-export.md` only when the user explicitly requests PDF. |
-| `own` | Presenting the user's own paper: job talk, conference, or seminar | `slide/<slug>.tex`, `slide/<slug>.pdf`, and `slide/<slug>_presenter.pdf` | Read `references/own-work.md` and apply the project’s manuscript guidance. |
+Read `guidance/research-storyline.md` and `guidance/evidence.md`. Write `notes/<slug>.md` with the central question, motivating evidence, answer, question-by-question comparisons, source locations, planned figures, speaking time and backup material. Read `guidance/talk-delivery.md` before drafting notes.
 
-Follow the selected mode reference as authoritative. Do not combine skeletons, notes conventions, asset handling, or output formats across modes unless the user explicitly requests a hybrid.
+For the author's own work, use “we” where natural. For another paper, credit the authors, attribute their claims and distinguish the presenter's assessment. A reading group may close with a discussion question grounded in the evidence.
 
-In both modes, read `references/talk-delivery.md` before drafting notes. It covers paragraph breaks as pauses, bold keywords as vocal emphasis, natural oral phrasing, opening hooks, spoken explanations, objections, closing, and pacing; the mode reference determines whether to write full prose or brief cues. Make these delivery cues visible in the rendered notes, not just in their source.
+## Build the talk in this order
 
-## Acquire the paper
+| Block | What the audience should learn |
+|---|---|
+| Title | Center the title, optional subtitle and author details. Greet the audience, introduce the presenter and credit the authors in the note. |
+| Motivation | Show a stylized fact or a concrete example. Explain the stakes and the puzzle. |
+| Research Question | Pose the central question on a dedicated slide. |
+| Overview | Follow the question immediately with the numbered subquestions and a preview of the answers. |
+| Literature and Contribution | Explain what prior work establishes and what this paper changes. |
+| Setting | Show how the institution, market or model works. Introduce the conceptual framework here when it supplies predictions. |
+| Data | Establish sample construction, coverage, measurement and the unit of comparison. |
+| Research Design and Findings | With one design, explain it once before the findings. With several, present Design 1 → Finding 1 → Design 2 → Finding 2 and continue in overview order. |
+| Conclusion | Answer the central question, integrate the findings and give the implication. |
+| Backup | Prepare supporting evidence for specific audience questions. |
 
-Prefer source in this order:
+## Develop the contribution
 
-1. **TeX available:** read the `.tex` files directly and resolve included files, bibliography, equations, table source, and figure paths.
-2. **PDF only:** extract it with MinerU before designing slides:
+Give the literature review enough space to explain each relevant debate. For each stream, state one established result with verified author–year citations, explain what remains unresolved and show how the present study changes the answer. Where two papers disagree, explain the difference in setting, measurement or design that matters. End with the specific contribution and why this setting can reveal it. Use as many slides as the argument and speaking time warrant.
 
-   ```bash
-   magic-pdf -p <paper.pdf> -o paper/<slug> -m auto
-   ```
+## Design for a live audience
 
-   Read the extracted markdown completely. Use the content-list JSON for structured table rows and figure/equation metadata, and the extraction's images directory for raster assets.
-3. **Extraction failure:** preserve a visible placeholder and tell the user which asset or passage is missing. Never reconstruct evidence from memory.
+Plan each finding as a sequence of claims. Allow room for the main estimate, mechanism, heterogeneity, diagnostic or scope condition that changes its meaning. Use the section label for **Finding 1**, **Finding 2** and so on. Give each frame a substantive title. Close the sequence by explaining why the next question follows.
 
-When only an arXiv identifier is provided, retrieve the paper PDF first. When the user supplies neither paper nor stable identifier, ask for the source rather than guessing which paper they mean.
+Choose the layout for the task. A timeline can clarify variation, aligned columns can compare two designs, and a full-width figure can reveal a pattern. Give the audience time to read unfamiliar evidence. Keep the decisive comparison on screen and move supporting details to backup. For new figures and substantial redesigns, follow the [shared figure review](https://github.com/KaiGu2024/KaiGu2024.github.io/blob/main/docs/skills/visualization/guidance/figure-review.md) in the sibling `visualization` skill. Place verified existing figures directly.
 
-## Build the content map
+## Compile and review
 
-Before generating the deck, write `notes/<slug>.md` from the full source.
+Use `assets/slide.tex` and `guidance/beamer.md`. Build **slide.pdf** for projection and **slide_presenter.pdf** with numbered speaker notes from the same `slide.tex`. Write one spoken note for every frame, including the title and backup. Run both builds after changes.
 
-- In `report`, record the one-line contribution, research question, data, identification strategy, main results with uncertainty, mechanisms, limitations, and discussion questions.
-- In `own`, build the talk map in the exact order defined by `references/own-work.md`: place one Literature Positioning slide after Motivation, then Research Question + Preview of Findings on one combined slide or two consecutive slides, depending on the length and complexity of the findings. State the headline magnitude consistently across preview, results, conclusion, and speaker notes.
-  Start the title-slide notes with a greeting, thanks, the presenter's name and affiliation, the project title, and coauthors. Begin the substantive hook and project explanation on Motivation.
-
-Record figure and table provenance in the notes: source file or PDF page, caption, panel, and any conversion or crop. For external motivation evidence allowed in `own`, record the publisher, year, URL, and retrieval date.
-
-Assume the audience knows the field and is encountering the paper for the first time. Put the broad question or the concrete example that raises it on the first substantive slide. Explain why it matters before introducing paper-specific terms, data, or methods.
-
-For each substantive slide, connect its one claim to the evidence the audience needs to understand it. When choosing a layout example, match the communicative task—explaining identification, comparing estimates, showing a mechanism, or locating a contribution—and the amount of content. Preserve the selected mode's brand. Use the [shared figure-agent workflow](../visualization/guidance/figure-review.md) for newly drawn figures or substantial figure redesigns; the content map supplies the brief. Placing an existing verified figure or changing slide prose does not trigger five figure agents. Small figure edits use the guide's relevant-role path.
-
-## Shared evidence rules
-
-- Preserve exact numbers, units, signs, uncertainty, sample definitions, and comparison groups.
-- Pair each estimate with a standard error or confidence interval when the paper provides one.
-- Reproduce substantive figures and tables from the paper or verified project outputs. Do not fabricate missing results or silently redraw them from an inferred pattern.
-- Rebuild tables natively in the target format. Do not use screenshots of tables.
-- Define nontrivial symbols next to every displayed equation; omit familiar specifications when the identifying assumption and diagnostic are more useful to the audience.
-- State causal claims no more strongly than the design permits.
-- Use one claim per slide and keep visual text large enough for projection.
-- Keep slide text to the question or takeaway and the labels and qualifiers needed to read the evidence. Give secondary results their own slide or move them to backup.
-- Put a small section label above each content-slide title to orient the audience. Repeat the section's short name and, when numbered in the talk map, its number across all slides in that section. Omit it on the opening title slide; use an explicit Backup label for appendix slides. Keep it visually subordinate to the title and avoid repeating the section name in the title itself. Follow the selected mode's implementation.
-
-## Keep audience-facing annotations selective
-
-Do not add a footer to every slide by default. Include an annotation only when it helps the audience interpret the content or provides necessary attribution.
-
-- Omit navigation instructions, repeated reading identifiers, and administrative or verification commentary from visible slides.
-- Keep detailed provenance, page locators, and background qualifications in speaker notes or preparation notes.
-- Use concise visible citations for reproduced figures, tables, specific results, or model formulations when attribution or lookup is useful.
-- Keep qualifications visible when omitting them would materially change the interpretation of a claim.
-- Do not repeat information already clear from the slide or deck context.
-
-## Deliverables and inspection previews
-
-Deliver HTML for `report`. In `own`, compile the projection and presenter PDFs together from the same TeX source and deliver all three. Generate additional formats only when requested.
-
-Save browser screenshots, rasterized PDF pages, and inspection contact sheets under project-root `exploratory/previews/slides/<slug>/`, creating the directory only when needed. Add `/exploratory/previews/` to the project's `.gitignore`. These disposable previews may remain for review, but must stay outside `slide/` and any delivery folder. Keep exploratory analysis scripts and useful working figures elsewhere.
-
-Images embedded in the HTML or referenced by Beamer are deck assets, not inspection previews. Preserve the selected mode's asset rules; do not move required source assets into the disposable preview directory.
-
-## Verify before delivery
-
-Apply the mode-specific checklist, then confirm:
-
-1. Every planned block appears once and in the required order.
-2. Every result number and visual traces to the paper or a verified project artifact. After simplifying or restyling, confirm that the claim still has its supporting comparison, units, sample, uncertainty, and material qualification. A crop must not remove the reference category or interval needed to interpret a result. Move supporting explanation into visible labels or speaker notes as appropriate; keep essential visual reading keys on the slide.
-3. Figures, tables, equations, notes, and any necessary source lines render without clipping or overlap. Review visible annotations against the selective-annotation rule above; remove routine footers and redundant small text while retaining useful attribution and material qualifications. Section labels match the talk map, sit above content titles consistently, and leave enough room for the slide body.
-4. The title, densest content slide, each distinct results layout, and conclusion have been visually inspected.
-   Inspect representative rendered notes too: paragraph gaps must be visible, bold stress words easy to find, and text readable without clipping. Apply the [adjacent-slide continuity review](references/talk-delivery.md#continuity-between-slides), checking each ending and following opening together before reading the notes continuously. Read the narration aloud when rehearsing, honoring the pauses and emphasis; distinguish a text review from an actual timed rehearsal.
-5. Review each slide with its notes in both directions. Cue every substantive element the audience sees, and give every planned claim, example, result, and material qualification a visible anchor on that slide. A label, plotted point, or table entry can serve as the anchor. Greetings, transitions, thanks, and impromptu questions are part of delivery. Check that visual walkthroughs orient the audience before interpreting the evidence.
-6. Temporary extraction, conversion, edit, and build artifacts have been removed from the delivery folder; retain source inputs needed for reproducibility and intended deliverables. Any retained inspection previews are confined to the ignored `exploratory/previews/slides/<slug>/` directory.
-
-For figure revisions, use the shared [targeted repair procedure](../visualization/guidance/figure-review.md#repair-a-specific-defect). For slide text or layout repairs, re-render and recheck affected slides with the checklist above; these repairs do not launch the figure-agent workflow.
-
-## Report completion
-
-Use three labeled lines:
-
-**Definition:** Paper metadata, selected mode, output paths, and number of slides.
-
-**Analyses:** Blocks covered, evidence-sourcing method, notes artifact, and mode-specific validation completed.
-
-**Takeaway:** Missing assets, unresolved identification assumptions, or other human decisions still required before presentation.
+Check the argument against the overview, verify the literature claims and evidence, inspect both PDFs and read the notes in sequence. Report the two PDF paths, slide count, checks completed and any unresolved evidence or timing questions.

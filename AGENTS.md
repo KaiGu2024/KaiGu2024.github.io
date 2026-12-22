@@ -6,7 +6,7 @@ Personal academic website for Kai Gu (PhD student in Marketing, Bocconi Universi
 
 1. **The website itself** — `docs/` is the Jekyll publishing root. Bio, papers, CV, reading group, skill library, learning materials.
 2. **Agent skills** — Only the skills listed on the Resources page are public. Keep other skills on the local machine and Google Drive.
-3. **Reading-group Reveal.js decks** — `docs/reading_group/<session>/` produced via the `slide` skill, brand-aligned (blue-white academic), with embedded base64 figures and the press-N speaker-notes overlay.
+3. **Reading-group decks** — new presentations use the Beamer workflow in the `slide` skill. Preserve existing published decks in their original format.
 
 This is NOT a research replication package; the research-specific Data Provenance / Citation Policy / AI Disclosure sections are intentionally omitted.
 
@@ -28,7 +28,7 @@ website/
 │   │   ├── cv.pdf      # copied from output/cv.pdf after recompile
 │   │   └── photo.jpg
 │   ├── skills/         # skill library (see "Skill library" below)
-│   └── reading_group/  # Reveal.js decks (see "Reading-group decks" below)
+│   └── reading_group/  # Reading-group index and published session files
 ├── notes/              # working notes, drafts, screenshots — not published
 └── .tmp_edit/          # scratch space for slide-HTML Python patches (gitignored)
 ```
@@ -71,17 +71,17 @@ Two visual brands live in this repo. They are *cousins* (both quiet, both reject
 
 | | Personal site (incl. reading-group index) | Slide decks |
 |---|---|---|
-| **Source of truth** | `docs/css/tokens.css` | `docs/skills/slide/references/aesthetics.md` |
-| **Type** | Lora (display) + Newsreader (body), both serif | Plus Jakarta Sans throughout (sans), Source Serif 4 for math |
-| **Palette** | Navy `#1D3A6E`, blue accent `#0046AD` | Academic blue `#234E96`, electric blue accent `#0046AD` |
+| **Source of truth** | `docs/css/tokens.css` | `docs/skills/slide/assets/slide.tex` |
+| **Type** | Lora (display) + Newsreader (body), both serif | Bold Palatino title and subtitle, Latin Modern Sans body |
+| **Palette** | Navy `#1D3A6E`, blue accent `#0046AD` | Navy `#17324D`, blue accent `#2563EB` |
 | **Surface** | Off-white `#FAF8F3` page, white cards | Pure white, no texture |
 | **Register** | Book voice — slow read | Conference house slides — eye-catch at slide pace |
 
 **Rules to hold.**
 
 - **No Inter, anywhere on the site or CV** — body is Newsreader (paired with Lora). Inter / Roboto / Arial / system-ui-only are treated as the AI-slop default.
-- **Slide-context exception.** Plus Jakarta Sans is allowed in slide decks only. Slides need eye-catch sans-serif; the site rule does not transfer.
-- **Slide chrome uses cool surfaces and decoration.** Embedded research figures retain their semantic data colors; the slide specification owns warning/tip tokens.
+- **Existing reading-group decks** retain their original slide typography and colors.
+- **Slide chrome** uses white, navy and blue. Embedded research figures retain their semantic data colors.
 - **Site colors follow `tokens.css`.** Update this description when the tokens change; do not mirror site tokens into slide or figure palettes.
 - **No section dividers** in styling — spacing alone separates blocks.
 - **Research figures have their own color roles.** Follow `docs/skills/visualization/references/palettes.md` and its shared R definitions: deeper colors for small marks, muted default area fills, and fixed subject identities.
@@ -104,14 +104,9 @@ Two visual brands live in this repo. They are *cousins* (both quiet, both reject
 
 ## Reading-group decks — `docs/reading_group/`
 
-Each session lives in its own directory; the index at `docs/reading_group/index.html` lists all sessions (newest first). Decks are Reveal.js HTML built via the `slide` skill, self-contained (CSS inline, figures base64-embedded), and ship blue-white per the slide brand.
+Each session has a directory under `docs/reading_group/` and a newest-first entry in `docs/reading_group/index.html`. Follow the [slide skill](docs/skills/slide/SKILL.md) for new decks. It produces `slide.pdf` and `slide_presenter.pdf` from one Beamer source. Link the projection PDF from the index. Keep speaker notes and preparation files outside the publishing root unless their publication is requested. Reserve the Hokusai wave for the personal site.
 
-**Conventions baked into the `slide` skill that affect this repo specifically.**
-
-- **Editing base64-laden HTML** — never `Read` or `Edit` a slide HTML after multiple figures are embedded (a single full-resolution PNG data URI is 30–80k tokens, which trips Read's 25k-token cap). Instead, drop a one-shot Python patch in `.tmp_edit/` and run it. The `.tmp_edit/` directory is scratch — write, run, delete.
-- **Inspecting structure without choking** — `Grep` on text content works; raw `print` of the file does not. Use the line-skip pattern documented in `docs/skills/slide/SKILL.md` → "Agent process notes".
-- **Press-N speaker notes** — use `<aside class="notes">` for brief speaking cues. Explain each substantive visible element and anchor planned claims in the slide. Orient listeners to axes or table headings before interpreting results. The template rebinds key 78 to toggle `body.show-notes`; see the overlay CSS in `aesthetics.md` §7 and the [report-mode notes guide](docs/skills/slide/references/speaker-notes.md).
-- **No Hokusai wave on slides** — that signature belongs to the personal-site brand only. Slides use a single electric-blue underline on the title-slide h2 as their accent moment.
+For existing Reveal.js decks, preserve the embedded figures and press-N notes overlay. Inspect text with targeted searches that skip data URIs. Use a one-shot Python patch in `.tmp_edit/` for edits to large embedded decks and remove the patch afterward. Keep speaking cues in `<aside class="notes">`.
 
 ---
 
@@ -140,7 +135,7 @@ Keep unlisted skills out of every commit. If any of the above show up in `git st
 - **Add a profile photo.** Place `photo.jpg` in `docs/assets/`; in `docs/index.html`, remove the `<div class="photo-placeholder">KG</div>` line and uncomment the `<img src="assets/photo.jpg" ...>` line below it.
 - **Update LinkedIn URL.** In `docs/index.html`, replace `YOUR-LINKEDIN-HANDLE` with the actual handle.
 - **Add a new paper.** Copy an existing `.paper` div block in `docs/index.html`; update title, authors, abstract, tags, venue.
-- **Add a new reading-group session.** Create `docs/reading_group/<YYYYMMDD>_<slug>/`, drop the deck inside, and add a `<a class="session-card">` block at the top of `docs/reading_group/index.html`. Keep newest-first ordering.
+- **Add a new reading-group session.** Put `slide.pdf` in `docs/reading_group/<YYYYMMDD>_<slug>/` and link it from a `session-card` at the top of the reading-group index.
 
 ---
 
