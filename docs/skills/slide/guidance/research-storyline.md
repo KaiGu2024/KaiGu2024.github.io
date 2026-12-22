@@ -14,11 +14,38 @@ Write the motivating fact, the central question and the provisional answer in pl
 
 This example illustrates the logic. Fill each row with the actual comparison, estimate, uncertainty and source locator for the project. Let the research determine how many questions earn a place. A single clear question can support a short deck.
 
-## From motivation to overview
+## Motivate the specific question
 
-1. **Motivation.** Start with a verified stylized fact, concrete example or puzzle. Show who is affected, what makes the pattern interesting and why understanding it matters. Distinguish the motivating observation from the explanation the research will test.
-2. **Research question.** Give the central question its own slide. Name the outcome and the relationship, comparison or tradeoff in ordinary language. Define any term needed to understand the question.
-3. **Overview.** On the very next slide, show the numbered questions in the order the evidence will answer them. Pair each with a short answer when available. Put the headline magnitude in context with units, a benchmark and available uncertainty. Give open questions a clear status. Keep the list short enough to follow at a glance.
+Start with the decision or behavior the study helps us understand. Work outward in both directions. What changed **upstream** to make this choice common or newly possible? What **downstream** outcome matters to the people making it or to others? Choose the starting point that leads most directly to the study's comparison.
+
+| Opening | How to develop it |
+|---|---|
+| A change in behavior | Show how use of a tool for a particular task has grown. Explain which part of the task could change when people use it. |
+| A consequence at stake | Show who bears a cost and how large it is. Identify the decision that might change that cost. [Gallen and coauthors](https://conference.nber.org/conf_papers/f188683.slides.pdf#page=3) pair later childbearing with evidence of mothers' earnings losses. Does delaying pregnancy reduce the loss? |
+| A puzzle | State what a familiar explanation predicts, then show the observation it struggles to explain. Name the comparison that could resolve the puzzle. |
+| A concrete choice | Walk through one decision with two plausible explanations. In an example inspired by [Campos on school choice](https://conference.nber.org/conf_papers/f188418/f188418.slides.pdf#page=3), a family might pass over a high-performing school because it values proximity or knows little about school quality. What would the family choose with better information? |
+
+Look for a verified stylized fact in the project or in external data. Search for evidence specific to the activity, population and period when the paper gives only broad context. A concrete example or competing predictions can carry the opening on their own. Label a hypothetical example as such.
+
+Give the fact a substantive title. Show the comparison and credit its source. Use one short sentence to explain why the outcome could go either way or why the answer would change a decision. A useful test is to hide the Research Question slide and ask what the audience would want to know next.
+
+### Example for a study of schoolwork
+
+**Motivation title** — More U.S. teens have tried ChatGPT for schoolwork
+
+**Evidence** — The share of U.S. teens aged 13–17 reporting any such use doubled from 13% in 2023 to 26% in 2024. [Pew Research Center, 2025](https://www.pewresearch.org/wp-content/uploads/sites/20/2025/01/SR_25.01.15_teens-chatgpt_topline.pdf#page=1)
+
+**Why it matters** — Students who get a ready-made answer may have less reason to open the original sources than students who get a list of links.
+
+**Next slide** — When students research the same assignment with ChatGPT or Google Search, how often do they check the original sources?
+
+The survey establishes adoption. A claim that students increasingly use ChatGPT *instead of* Google Search would need evidence of switching for that task over time. If substitution itself is the research question, leave it open here.
+
+## Research question and overview
+
+Give the central question its own slide. Name the outcome and the relationship, comparison or tradeoff in ordinary language. Define any term needed to understand the question.
+
+On the very next slide, show the numbered questions in the order the evidence will answer them. Pair each with a short answer when available. Put the headline magnitude in context with units, a benchmark and available uncertainty. Give open questions a clear status. Keep the list short enough to follow at a glance.
 
 ## Setting, data and design
 

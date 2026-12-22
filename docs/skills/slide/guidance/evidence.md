@@ -6,7 +6,9 @@ Use the manuscript, project outputs or analysis supplied for the task. For a pap
 
 For an analysis in progress, work directly from the current design memo, code, tables and figures. Identify decisions still open. Record each claim's source in the working notes, including the file, page or panel, transformations and applicable sample. Flag unresolved gaps and keep unsupported estimates out of the deck.
 
-Use primary sources for motivating statistics and examples. Record publisher, year, URL and retrieval date for external material. Give concise visible credit. Verify comparisons to prior literature in the manuscript and cited sources, consulting the originals for precise claims about novelty or differences. Derive research findings and exhibits from the paper or verified project outputs.
+For external motivation, trace a statistic to the original survey question, data series or study. Check who was measured, what they did, the denominator and the time window. For a trend, check that the measure and population are comparable across dates. Name any difference between the external population and the study sample that affects interpretation. A downstream cost can establish the stakes while its cause remains open.
+
+Give concise visible credit and record publisher, year, source location, URL and retrieval date in the working notes. Verify comparisons to prior literature in the manuscript and cited sources, consulting the originals for precise claims about novelty or differences. Derive research findings and exhibits from the paper or verified project outputs.
 
 ## Make the comparison legible
 

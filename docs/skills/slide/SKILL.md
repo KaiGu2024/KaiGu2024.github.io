@@ -20,7 +20,7 @@ For the author's own work, use “we” where natural. For another paper, credit
 | Block | What the audience should learn |
 |---|---|
 | Title | Center the title, optional subtitle and author details. Greet the audience, introduce the presenter and credit the authors in the note. |
-| Motivation | Show a stylized fact or a concrete example. Explain the stakes and the puzzle. |
+| Motivation | Show what changed, who faces a consequential choice or which observation poses a puzzle. Use external evidence where it sharpens the question. |
 | Research Question | Pose the central question on a dedicated slide. |
 | Overview | Follow the question immediately with the numbered subquestions and a preview of the answers. |
 | Literature and Contribution | Explain what prior work establishes and what this paper changes. |
@@ -29,6 +29,10 @@ For the author's own work, use “we” where natural. For another paper, credit
 | Research Design and Findings | With one design, explain it once before the findings. With several, present Design 1 → Finding 1 → Design 2 → Finding 2 and continue in overview order. |
 | Conclusion | Answer the central question, integrate the findings and give the implication. |
 | Backup | Prepare supporting evidence for specific audience questions. |
+
+## Open the talk
+
+Follow the [motivation examples](guidance/research-storyline.md#motivate-the-specific-question). Give a revealing comparison room to stand alone. Add a second frame when it changes how the audience reads the first, for example by showing a consequence of the trend or a competing explanation. End on the uncertainty the study can resolve. Return to the opening decision in the conclusion and explain what the findings imply for it.
 
 ## Develop the contribution
 
