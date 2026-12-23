@@ -17,6 +17,8 @@ Each example uses invented data to show one pattern. Look at the figure for five
 
 ## Bar chart
 
+Start with the [vertical bar recipe](../references/recipes.md#sorting-categorical-axes). The horizontal example below shows how to place long category names beside the bars when space on the x-axis is tight.
+
 [R source](../examples/fig_grouped_comparison.R) · [PDF](../examples/fig_grouped_comparison.pdf)
 
 <object data="../examples/fig_grouped_comparison.pdf" type="application/pdf" width="100%" height="470"><a href="../examples/fig_grouped_comparison.pdf">Open bar chart PDF</a></object>

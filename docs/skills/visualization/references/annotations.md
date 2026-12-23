@@ -18,7 +18,7 @@ Use this reference when a figure contains direct labels, event annotations, dens
 
 Prefer direct labels for the subjects and groups the reader needs to identify. For a few equal-weight series, label each one. For a focal subject against many background subjects, label the focal subject and necessary comparators individually; identify the rest collectively, such as "Other languages", in available white space or the caption. Use a compact key if group membership cannot be explained unambiguously with direct labels.
 
-Do not double-label horizontal bars when their y-axis ticks already name them. If all required series cannot be labeled at a readable size after the [collision repairs](#collision-and-clipping), facet or change the encoding.
+Avoid repeating category names on bars when the axis ticks already identify them. If all required series cannot be labeled at a readable size after the [collision repairs](#collision-and-clipping), facet or change the encoding.
 
 For scatterplots and other point-based figures, select labels for focal subjects, substantive benchmarks or milestones, and unusually positioned observations whose identity helps explain the pattern. Outliers need not all be named. Apply the criterion consistently, including relevant counterexamples, and preserve all observations regardless of label selection. Record selected IDs and the reason in the plotting code or shared specification; describe the rule in publication prose only when it affects interpretation.
 
@@ -30,7 +30,7 @@ Keep labels in white space rather than on data marks. Use `nudge_x`, `nudge_y`, 
 
 Use horizontal annotation prose whenever possible. When a vertical event line or narrow axis forces rotation, use `angle = 90` only: the text reads bottom-to-top, with the reader's head tilting left. Never use `angle = -90` or `270`. Avoid diagonal prose between 15° and 75°.
 
-Short standardized tick labels are different from prose. Dates such as `2024-12` and category strings up to about eight characters can use `angle = 30, hjust = 1` when denser breaks are valuable. For long arbitrary categories, prefer `coord_flip()` over rotation.
+Short standardized tick labels are different from prose. Dates such as `2024-12` and category strings up to about eight characters can use `angle = 30, hjust = 1` when denser breaks are valuable. Keep long category names horizontal and follow the [axis fitting guidance](#axis-titles-and-tick-labels).
 
 Use `grey30` or darker on white for substantive annotations, or a sufficiently dark focal color. Light gray is for context marks, not text the reader must decipher.
 
@@ -51,8 +51,8 @@ Treat axis titles and ticks as the figure's structural text. Follow these rules:
 - Identify the metric and include aggregation or the denominator when it distinguishes quantities: `Mean distinct foundation models per language`, not `Distinct foundation models`. For event-study estimates, use the outcome-name convention below. Avoid bare `Value`, `Outcome`, or `Coefficient`.
 - For descriptive charts, put the unit in parentheses at the end: `Referral share (%)`, `Response time (ms)`. Event-study y titles use the outcome alone, with units and scale in the caption or note.
 - Use the shortest clear title; one or two words may suffice. Use `labs_pub()` to wrap at 32 characters for x titles and 26 for y titles by default. Prefer at most two lines when possible.
-- Use `y = NULL` only when y-axis ticks already name every item, as in sorted horizontal bars.
-- **Keep each categorical tick label on one line by default**, especially on the y-axis of horizontal bars or dot plots. Choose readable typography for the placement, shorten names only when identity and meaning remain unambiguous, and allocate horizontal label space without squeezing the data. Use a wider or horizontal layout when needed. Preserve full names when shortening would confuse categories; do not truncate, omit, or make required labels unreadably small. Wrap only as a last resort under fixed placement constraints, then recheck readability and row spacing.
+- Omit a redundant category title when the ticks already identify each item. Use `x = NULL` for vertical bars or `y = NULL` for horizontal bars.
+- **Keep each categorical tick label on one line by default.** Start with vertical bars. If names crowd the x-axis, widen the plot where space permits or shorten names without losing meaning. Switch to horizontal bars if the labels still crowd. Preserve every required label at a readable size. Wrap only as a last resort under fixed placement constraints, then recheck readability and spacing.
 - Format numeric ticks with `scales::label_*`; avoid raw long numbers and scientific notation. Aim for about six characters per numeric tick label. Keep dates in ISO `%Y-%m`.
 
 When a title is too long, shorten or wrap it before increasing margins. Do not replace a precise axis title with an in-figure title or subtitle.

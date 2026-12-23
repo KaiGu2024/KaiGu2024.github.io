@@ -89,7 +89,19 @@ Inspect the rebuilt report PDF. Generate every report panel as its own script an
 
 ## Sorting categorical axes
 
-Keep category names on one line using the [axis-text fitting guidance](annotations.md#axis-titles-and-tick-labels). For horizontal bars and dots, choose height from category count and the space needed by row annotations. Aim for comparable physical row spacing across related panels, allowing different heights for different counts. Start with bars occupying 70–80% of each row; extra height should serve crowded content, not stretch a short list. Reposition or locally accommodate an isolated multiline annotation instead of expanding every row.
+**Vertical bars by default.** Map categories to x and values to y. For unordered categories, this example places the largest share on the left. Preserve a meaningful category order when one exists.
+
+```r
+p <- df |>
+  mutate(domain = fct_reorder(domain, share, .desc = TRUE)) |>
+  ggplot(aes(x = domain, y = share)) +
+  geom_col(width = 0.75, fill = brand$primary) +
+  scale_y_continuous(labels = label_percent(accuracy = 1),
+                     expand = expansion(mult = c(0, 0.05))) +
+  labs(x = NULL, y = "Referral share (%)")
+```
+
+**Horizontal bars for crowded labels.** If long or numerous names still crowd the x-axis after [fitting the labels](annotations.md#axis-titles-and-tick-labels), put categories on y. Ascending factor levels place the largest share at the top. For horizontal bars and dots, choose height from category count and the space needed by row annotations. Aim for comparable physical row spacing across related panels, allowing different heights for different counts. Start with bars occupying 70–80% of each row. Reposition an isolated multiline annotation before expanding every row.
 
 ```r
 # Illustrative geometry for 9 pt labels; tune after inspecting at placement size.
@@ -108,7 +120,7 @@ p <- df |>
   scale_x_continuous(labels = label_percent(accuracy = 1),
                      expand = expansion(mult = c(0, 0.05))) +
   scale_y_discrete(expand = expansion(add = 0.5)) +
-  labs(x = "Referral share", y = NULL)
+  labs(x = "Referral share (%)", y = NULL)
 
 save_figure(p, spec)
 ```
@@ -123,15 +135,15 @@ When the whole figure is about one subject and bars are shaded by rank (tertiles
 subject_hex <- "#2251FF"   # this subject's fixed identity colour (subject_palette)
 
 df |>
-  mutate(domain = fct_reorder(domain, share),
+  mutate(domain = fct_reorder(domain, share, .desc = TRUE),
          bin    = cut(share, breaks = 3, labels = c("low", "mid", "high"))) |>
-  ggplot(aes(x = share, y = domain, fill = bin)) +
+  ggplot(aes(x = domain, y = share, fill = bin)) +
   geom_col(width = 0.75, colour = NA) +
   scale_fill_manual(values = rev(subject_ramp(subject_hex, 3))) +  # high bin = darkest
-  scale_x_continuous(labels = label_percent(accuracy = 1),
+  scale_y_continuous(labels = label_percent(accuracy = 1),
                      expand = expansion(mult = c(0, 0.05))) +
   guides(fill = "none") +                       # bins are self-evident from order
-  labs(x = "Referral share", y = NULL)
+  labs(x = NULL, y = "Referral share (%)")
 
 # Continuous value instead of discrete bins:
 #   scale_fill_gradientn(colours = rev(subject_ramp(subject_hex)))

@@ -41,7 +41,7 @@ For a new figure or substantial redesign, use the separate Retriever, Planner, S
 
 3. **Value-axis range.** For nonnegative values and interval endpoints, start at 0. Choose the upper limit from the largest plotted value or interval endpoint, with room for necessary annotations and readable, rounded ticks; values from 20 to 30 can use a 0–40 axis. Apply this to bounded and unbounded measures: percentages, shares, and Likert scores do not have to reach their theoretical cap. When values or intervals are negative, extend the lower limit below the minimum with similar headroom; values from −20 to 30 can use limits of −30 and 40. Limits need not be symmetric around zero. **Signed differences and estimated effects, including event studies:** include zero and the full confidence intervals. Use common limits across panels when their magnitudes are meant to be compared directly on the same scale. Apply the same rule to the numeric x-axis in horizontal value plots; time and categorical axes retain their natural domains. See the [axis-limit recipe](references/recipes.md#value-axis-limits).
 
-4. **Direct annotation by relevance.** Label the subjects and groups needed to understand the comparison. When many subjects provide context, identify that background collectively instead of labeling every member. Horizontal-bar ticks may serve as labels. Suppress redundant guides; a compact key is allowed when direct group labels would be ambiguous. Read [annotations.md](references/annotations.md) for label selection and placement.
+4. **Direct annotation by relevance.** Label the subjects and groups needed to understand the comparison. When many subjects provide context, identify that background collectively instead of labeling every member. Category ticks may serve as bar labels. Suppress redundant guides; a compact key is allowed when direct group labels would be ambiguous. Read [annotations.md](references/annotations.md) for label selection and placement.
 
    **Select observation labels deliberately.** Label focal subjects, meaningful benchmarks, and outliers whose identity helps explain the pattern. Use a consistent selection rule, retain all plotted observations, and keep required labels visible. Outlier status alone does not require a label.
 
@@ -133,7 +133,7 @@ Choose the simplest familiar chart that lets readers answer the question directl
 | What should readers see? | Start with |
 |---|---|
 | Relationship between two continuous variables | Scatterplot. Use hexagonal bins when points overlap heavily. |
-| Magnitudes by category | Bar chart, sorted by value for unordered groups |
+| Magnitudes by category | Vertical bars, sorted by value for unordered groups |
 | Distribution of one variable | Histogram |
 | Medians and spread across groups | Box plots on a common scale. Show individual observations for small samples. |
 | Change over time | Line chart |
@@ -145,6 +145,8 @@ Choose the simplest familiar chart that lets readers answer the question directl
 | Time series + fitted models | Black raw line + linetype-distinguished fits + grey CI |
 | Correlation matrix | Heatmap |
 | Geographic | Choropleth |
+
+**Use vertical bars by default.** Put categories on the x-axis and values on the y-axis for simple, grouped and stacked bars. Switch to horizontal bars when long or numerous [category labels](references/annotations.md#axis-titles-and-tick-labels) would otherwise be hard to read at the intended size.
 
 **Use a forest plot when readers need to compare estimates and their uncertainty.** Name the estimates being compared in the brief. Report a single effect and its interval in the text or a table. When the question concerns levels, distributions or trends, use the corresponding chart above and add uncertainty where inference requires it.
 
