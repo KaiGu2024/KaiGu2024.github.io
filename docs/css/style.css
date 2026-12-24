@@ -54,7 +54,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 2rem;
-  height: 56px;
+  height: 76px;
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -63,7 +63,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .nav-name {
   font-family: 'Lora', Georgia, serif;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 22.4px;
   color: var(--navy);
   letter-spacing: 0.01em;
   flex-shrink: 0;
@@ -80,7 +80,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 .nav-links a {
   font-family: 'Lora', Georgia, serif;
-  font-size: 1rem;
+  font-size: 17px;
   font-weight: 600;
   color: var(--muted);
   text-decoration: none;
@@ -95,7 +95,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   display: none;
   background: none;
   border: none;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   cursor: pointer;
   color: var(--navy);
   margin-left: auto;
@@ -113,7 +113,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 .nav-mobile a {
   font-family: 'Newsreader', Georgia, 'Iowan Old Style', serif;
-  font-size: 1rem;
+  font-size: 17px;
   font-weight: 500;
   color: var(--navy);
   padding: 0.45rem 0;
@@ -130,7 +130,7 @@ main {
 }
 
 .home {
-  --portrait-size: 170px;
+  --portrait-size: 160px;
 }
 
 .home .nav-name {
@@ -139,12 +139,9 @@ main {
 }
 
 .home-intro {
-  --side-min: calc(var(--portrait-size) + 2rem);
   display: grid;
-  grid-template-columns:
-    minmax(var(--side-min), 1fr)
-    minmax(0, 32rem)
-    minmax(var(--side-min), 1fr);
+  grid-template-columns: var(--portrait-size) minmax(0, 1fr);
+  column-gap: 48px;
   align-items: start;
 }
 
@@ -158,10 +155,17 @@ main {
   height: var(--portrait-size);
 }
 
+/* Wide screens: shift the photo left so it stays centred under the menu name. */
+@media (min-width: 1200px) {
+  .home .nav-name,
+  .home-intro .about-photo { margin-left: -44px; }
+}
+
 .home-page .about-bio {
   font-family: var(--font-body);
-  font-size: 1.1rem;
+  font-size: 1.22rem;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .home-page .intro-header { margin-bottom: 1.25rem; }
@@ -237,10 +241,13 @@ section:first-child { padding-top: 3.5rem; }
 }
 
 .page-header h1.working-papers-title {
-  font-size: 1.25rem;
+  font-size: 1.6rem;
 }
 
-.research-page .page-content { padding-top: 2rem; }
+.research-page .page-content {
+  max-width: calc(var(--max-width) - 4rem);
+  padding-top: 2rem;
+}
 .research-page .page-header { margin-bottom: 1.5rem; }
 .research-page .working-papers-title { margin-bottom: 0; }
 .research-page #research { padding-top: 0; margin-bottom: 1.5rem; }
@@ -254,7 +261,7 @@ section:first-child { padding-top: 3.5rem; }
   padding-top: 1.5rem;
 }
 .research-page .research-section-title {
-  font-size: 1.25rem;
+  font-size: 1.6rem;
   line-height: 1.12;
   letter-spacing: -0.035em;
   margin-bottom: 1.5rem;
@@ -342,18 +349,25 @@ h1 {
   line-height: 1.3;
 }
 
-.intro-header { margin-bottom: 1.6rem; }
+.intro-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 1.6rem;
+}
 
 .intro-header h1 {
-  font-size: clamp(1.6rem, 2.5vw, 1.8rem);
-  margin-bottom: 0.45rem;
+  font-size: 28px;
+  margin-bottom: 0;
+  white-space: nowrap;
   line-height: 1.2;
 }
 
 .name-details {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: 14px;
+  white-space: nowrap;
 }
 
 .name-cn {
@@ -361,12 +375,12 @@ h1 {
   font-family: KaiTi, STKaiti, "Kaiti SC", "BiauKai", 'Zhi Mang Xing', cursive;
   font-weight: 700;
   color: var(--navy);
-  font-size: 1.1rem;
+  font-size: 18px;
   line-height: 1;
 }
 
 .name-phonetic {
-  font-size: 0.8rem;
+  font-size: 18px;
   color: var(--muted);
   font-family: 'Lora', serif;
   font-style: italic;
@@ -392,7 +406,8 @@ h1 {
 .about-links {
   display: flex;
   justify-content: flex-start;
-  gap: 1.1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
   margin-top: 1.35rem;
 }
 
@@ -401,10 +416,16 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   font-size: 1.25rem;
   line-height: 1;
   text-decoration: none;
   transition: color 0.15s;
+}
+.about-links span {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 500;
 }
 .about-links a:hover { color: var(--accent); text-decoration: none; }
 .about-links a:focus-visible {
@@ -450,7 +471,7 @@ h1 {
 
 .paper-title {
   font-family: 'Lora', serif;
-  font-size: 0.9rem;
+  font-size: 1.15rem;
   font-weight: 600;
   font-style: normal;
   color: var(--navy);
@@ -469,7 +490,7 @@ h1 {
 
 .paper-authors {
   font-family: 'Newsreader', Georgia, 'Iowan Old Style', serif;
-  font-size: 0.78rem;
+  font-size: 1rem;
   color: var(--muted);
   margin-bottom: 0.65rem;
 }
@@ -485,7 +506,7 @@ h1 {
   background: transparent;
   color: var(--muted);
   font-family: 'Lora', Georgia, serif;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -511,7 +532,7 @@ h1 {
 .paper-abstract.open .paper-abstract-inner { margin: 0.5rem 0 0.2rem; }
 .paper-abstract p {
   font-family: 'Newsreader', Georgia, 'Iowan Old Style', serif;
-  font-size: 0.82rem;
+  font-size: 1.05rem;
   line-height: 1.6;
   color: var(--text);
   text-align: justify;
@@ -532,7 +553,7 @@ h1 {
 }
 .paper-link {
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
   color: var(--accent);
@@ -609,7 +630,7 @@ footer {
   text-align: center;
   padding: 2.5rem 2rem;
   font-family: 'Newsreader', Georgia, 'Iowan Old Style', serif;
-  font-size: 0.65rem;
+  font-size: 0.85rem;
   color: var(--muted);
   border-top: 1px solid var(--border);
   letter-spacing: 0.03em;
@@ -626,13 +647,12 @@ footer {
   .home .nav-name { inline-size: auto; }
 
   .home-intro {
-    grid-template-columns: minmax(0, 35rem);
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 1.5rem;
   }
 
   .home-intro .about-photo { justify-self: center; }
-  .home-page .intro-header { text-align: center; }
+  .home-page .intro-header { justify-content: center; }
   .home-page .name-details,
   .home-page .about-links { justify-content: center; }
 }
@@ -666,6 +686,14 @@ footer {
     height: 130px;
   }
 
+  .home-page .about-bio { font-size: 1.12rem; }
+  .intro-header,
+  .name-details { gap: 10px; }
+  .intro-header h1 { font-size: 24px; }
+  .name-cn,
+  .name-phonetic { font-size: 16px; }
+
+  .nav-inner { height: 64px; }
   .nav-links { display: none; }
   .nav-toggle { display: block; }
 
